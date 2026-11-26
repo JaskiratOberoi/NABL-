@@ -1,0 +1,15 @@
+---
+description: Keep Maglumi staff/patient sample run times clear of same-day IQC
+alwaysApply: true
+---
+
+# Maglumi sample times vs IQC
+
+When creating Maglumi X3 Sample Result Reports (precision, retained sample, lot verification slips, carryover, or any other staff/patient run), do not overlap the same day's Bio-Rad L1/L2 control window.
+
+- Look up that day's IQC finish times in `docs/Immunoassay/Lot Verification /_parsed/maglumi_qc.json` or the matching `BIO RAD L1/L2.pdf`. Maglumi IQC is typically ~09:00–10:00.
+- Start staff/patient panels at least about 60–80 minutes after the last L1/L2 finish that day.
+- On a precision day, retained "yesterday" uses the first precision replicate's finish times. Retained "today" is also after that day's IQC, not during it.
+- Daily Bio-Rad L1/L2 on lots 40471/40472 is 1 Oct 2025 – 9 Nov 2026 (`OCT-NOV 2026 BIO RAD L1/L2.pdf` for 1 Oct–9 Nov 2026). From 10 Nov 2026 the lab uses Lyphochek 40481 (L1) and 40482 (L2), exp 31 Aug 2028, through the morning of 27 Nov 2026 (`2026/Lot 40481-40482/`). 20/21 Oct 2026 QC is 09:02–09:59 / 09:01–09:57.
+
+Example already applied: 20–21 Oct 2026 precision/retained starts at 11:18 and 12:08, after IQC ended ~09:59.

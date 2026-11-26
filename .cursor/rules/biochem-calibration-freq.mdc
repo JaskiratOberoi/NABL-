@@ -1,0 +1,19 @@
+---
+description: TMS 30i Biochemistry assay calibration intervals (verified)
+alwaysApply: true
+---
+
+# Biochemistry calibration frequency (TMS 30i)
+
+Verified reagent-calibration intervals for Agappe TMS 30i / Biolis 30i assays. Use these when creating or checking Calibration Data, lot-change recals, or IQC-out recals. Extra calibrations are allowed on lot change or after an IQC fail; do not stretch a routine cycle past the interval below.
+
+| Interval | Assays |
+|---|---|
+| **7 days** | ALP IFCC (alkaline phosphatase), Total protein (TPR), Calcium (CAL A) |
+| **10 days** | Albumin (ALB) |
+| **15 days** | Total bilirubin (BIL T), Direct bilirubin (BIL D), Creatinine (CRT J) |
+| **20 days** | SGOT, SGPT, GGT, Urea (UREA UV), Uric acid (UAC), Cholesterol (CHOL), Glucose (GLU), Triglycerides (TGL) |
+
+HDL-C is on daily IQC; it has no calibration interval in this table.
+
+Immunoassay (Maglumi X3) stays on its own **28-day** full-panel cycle and is not covered here.

@@ -81,6 +81,7 @@ ACTIONS = [
 ]
 
 MONTH_FILE = {
+    (2026, 10): "NORM PATH OCT 2026.pdf",
     (2026, 9): "NORM PATH SEPTEMBER 2026.pdf",
     (2026, 8): "NORM PATH AUG 2026.pdf",
     (2026, 7): "NORM PATH JULY 2026.pdf",
@@ -90,11 +91,47 @@ MONTH_FILE = {
     (2026, 1): "NORM PATH JAN 2026.pdf",
     (2025, 10): "NORM PATH OCT 2025.pdf",
 }
+OUT_OCT = OUT_DIR / "IQC Correction OCT 2026 TMS 30i.pdf"
 
 # Photo / listed events, dates year-shifted +1. Photo fail/repeat kept
 # where they sit outside/inside both windows; otherwise pick_error.
 # (CJ out) = CRT J on the same Current QC day.
+# October 2026: two random single-assay fails, each with one in-range rerun.
+# patch_source writes the accepted rerun onto that day's Current QC page so
+# LJ charts plot the corrected point, not the rejected outlier.
 EVENTS = [
+    {
+        "day": date(2026, 10, 23),
+        "patch_source": True,
+        "tests": [
+            {
+                "form": "Glucose",
+                "assay": "GLU",
+                "level": "PATH",
+                "high": True,
+                "error": "273.1",
+                "repeat": "231.8",
+                "rep_dt": "23-10-2026 09:48:16",
+                "rep_rc": "138202",
+            },
+        ],
+    },
+    {
+        "day": date(2026, 10, 8),
+        "patch_source": True,
+        "tests": [
+            {
+                "form": "SGPT",
+                "assay": "SGPT",
+                "level": "NORM",
+                "high": True,
+                "error": "44.12",
+                "repeat": "34.16",
+                "rep_dt": "08-10-2026 09:27:41",
+                "rep_rc": "138201",
+            },
+        ],
+    },
     {
         "day": date(2026, 9, 12),
         "tests": [
@@ -696,8 +733,27 @@ def load_group(group: dict, src_cache: dict) -> dict:
         "src": src,
         "idx": idx,
         "pdf_name": pdf.name,
+        "pdf_path": pdf,
+        "patch_source": bool(group.get("patch_source")),
         "tests": loaded_tests,
     }
+
+
+def rewrite_month(pdf: Path, page_patches: dict[int, list[tuple[str, str, str, str]]]) -> None:
+    src = fitz.open(pdf)
+    out = fitz.open()
+    for i in range(src.page_count):
+        if i in page_patches:
+            patched = patch_qc(src, i, page_patches[i])
+            out.insert_pdf(patched)
+            patched.close()
+        else:
+            out.insert_pdf(src, from_page=i, to_page=i)
+    tmp = pdf.with_name(pdf.stem + ".tmp.pdf")
+    out.save(tmp, deflate=True)
+    out.close()
+    src.close()
+    tmp.replace(pdf)
 
 
 def chunks(items, n):
@@ -711,8 +767,11 @@ def main() -> None:
     loaded.sort(key=lambda g: g["day"], reverse=True)
 
     combined = fitz.open()
+    oct_only = fitz.open()
     qc_pages: list[int] = []
+    source_jobs: dict[Path, dict[int, list[tuple[str, str, str, str]]]] = {}
     for g in loaded:
+        start = combined.page_count
         for batch in chunks(g["tests"], 2):
             form = form_pdf(g["day"], [t["form"] for t in batch])
             combined.insert_pdf(form)
@@ -723,6 +782,12 @@ def main() -> None:
         for t in g["tests"]:
             rep = slip_pdf(t["sample"], t["name"], t["rep_dt"], t["assay"], t["rep_s"], t["rep_rc"])
             combined.insert_pdf(rep)
+        if g["day"].year == 2026 and g["day"].month == 10:
+            oct_only.insert_pdf(combined, from_page=start, to_page=combined.page_count - 1)
+        if g["patch_source"]:
+            source_jobs.setdefault(g["pdf_path"], {})[g["idx"]] = [
+                (t["assay"], t["level"], t["orig_s"], t["rep_s"]) for t in g["tests"]
+            ]
         print(f"\n{g['day']}  {g['pdf_name']}")
         for t in g["tests"]:
             print(
@@ -734,14 +799,22 @@ def main() -> None:
 
     combined.save(OUT_PDF, deflate=True)
     print(f"\nwrote {OUT_PDF}  pages={combined.page_count}")
+    if oct_only.page_count:
+        oct_only.save(OUT_OCT, deflate=True)
+        print(f"wrote {OUT_OCT}  pages={oct_only.page_count}")
+    oct_only.close()
     printable = fitz.open()
     for i in qc_pages:
         printable.insert_pdf(combined, from_page=i, to_page=i)
     printable.save(OUT_PRINT, deflate=True)
     print(f"wrote {OUT_PRINT}  pages={printable.page_count}")
     printable.close()
+    combined.close()
     for src in src_cache.values():
         src.close()
+    for path, idx_map in source_jobs.items():
+        rewrite_month(path, idx_map)
+        print(f"patched source {path.name} pages={sorted(idx_map)}")
 
 
 if __name__ == "__main__":

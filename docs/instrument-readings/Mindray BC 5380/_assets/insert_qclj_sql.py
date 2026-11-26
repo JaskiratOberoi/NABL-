@@ -10,7 +10,7 @@ DRY = ASSETS.parent / "_db-backup" / "dry-run"
 SQL_DIR = ASSETS.parent / "_db-backup" / "sql"
 SQL_DIR.mkdir(parents=True, exist_ok=True)
 
-FILE_NOS = [str(n) for n in range(43, 64)]
+FILE_NOS = [str(n) for n in range(43, 70)]
 IN_LIST = ",".join(f"'{n}'" for n in FILE_NOS)
 
 REC_COLS = [

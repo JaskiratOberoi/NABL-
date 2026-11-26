@@ -1,0 +1,194 @@
+[
+  {
+    "month": "December 2025",
+    "datetime": "2025-12-06 12:41:36",
+    "rows": [
+      {
+        "sample_id": "EQAS",
+        "assay": "PRL",
+        "rlu": "112589",
+        "rlu_cv": "0",
+        "conc": "7.70 ng/ml",
+        "flag": "",
+        "finish": "2025-12-06 11:16:54"
+      },
+      {
+        "sample_id": "EQAS",
+        "assay": "LH",
+        "rlu": "26843",
+        "rlu_cv": "0",
+        "conc": "6.10 mIU/mL",
+        "flag": "",
+        "finish": "2025-12-06 11:18:39"
+      },
+      {
+        "sample_id": "EQAS",
+        "assay": "T3",
+        "rlu": "309026",
+        "rlu_cv": "0",
+        "conc": "1.63 ng/mL",
+        "flag": "",
+        "finish": "2025-12-06 11:20:01"
+      },
+      {
+        "sample_id": "EQAS",
+        "assay": "FSH",
+        "rlu": "29036",
+        "rlu_cv": "0",
+        "conc": "8.30 mIU/mL",
+        "flag": "",
+        "finish": "2025-12-06 11:21:07"
+      },
+      {
+        "sample_id": "EQAS",
+        "assay": "TSH",
+        "rlu": "56624",
+        "rlu_cv": "0",
+        "conc": "1.30 uIU/mL",
+        "flag": "",
+        "finish": "2025-12-06 11:21:56"
+      },
+      {
+        "sample_id": "EQAS",
+        "assay": "T4",
+        "rlu": "97864",
+        "rlu_cv": "0",
+        "conc": "6.92 ug/dl",
+        "flag": "",
+        "finish": "2025-12-06 11:23:01"
+      }
+    ],
+    "start": "11:16:54",
+    "end": "11:23:01",
+    "iqc": "09:58:39",
+    "cal": "\u2014"
+  },
+  {
+    "month": "November 2025",
+    "datetime": "2025-11-09 14:43:40",
+    "rows": [
+      {
+        "sample_id": "EQAS",
+        "assay": "PRL",
+        "rlu": "105278",
+        "rlu_cv": "0",
+        "conc": "7.20 ng/ml",
+        "flag": "",
+        "finish": "2025-11-09 11:09:52"
+      },
+      {
+        "sample_id": "EQAS",
+        "assay": "LH",
+        "rlu": "48846",
+        "rlu_cv": "0",
+        "conc": "11.10 mIU/mL",
+        "flag": "",
+        "finish": "2025-11-09 11:11:24"
+      },
+      {
+        "sample_id": "EQAS",
+        "assay": "T3",
+        "rlu": "215262",
+        "rlu_cv": "0",
+        "conc": "2.34 ng/mL",
+        "flag": "",
+        "finish": "2025-11-09 11:12:54"
+      },
+      {
+        "sample_id": "EQAS",
+        "assay": "FSH",
+        "rlu": "59822",
+        "rlu_cv": "0",
+        "conc": "17.10 mIU/mL",
+        "flag": "",
+        "finish": "2025-11-09 11:14:48"
+      },
+      {
+        "sample_id": "EQAS",
+        "assay": "TSH",
+        "rlu": "60980",
+        "rlu_cv": "0",
+        "conc": "1.40 uIU/mL",
+        "flag": "",
+        "finish": "2025-11-09 11:16:20"
+      },
+      {
+        "sample_id": "EQAS",
+        "assay": "T4",
+        "rlu": "41471",
+        "rlu_cv": "0",
+        "conc": "16.33 ug/dl",
+        "flag": "",
+        "finish": "2025-11-09 11:17:47"
+      }
+    ],
+    "start": "11:09:52",
+    "end": "11:17:47",
+    "iqc": "09:56:10",
+    "cal": "\u2014"
+  },
+  {
+    "month": "October 2025",
+    "datetime": "2025-10-06 12:41:52",
+    "rows": [
+      {
+        "sample_id": "EQAS",
+        "assay": "PRL",
+        "rlu": "85685",
+        "rlu_cv": "0",
+        "conc": "5.86 ng/ml",
+        "flag": "",
+        "finish": "2025-10-06 11:13:33"
+      },
+      {
+        "sample_id": "EQAS",
+        "assay": "LH",
+        "rlu": "19758",
+        "rlu_cv": "0",
+        "conc": "4.49 mIU/mL",
+        "flag": "",
+        "finish": "2025-10-06 11:14:37"
+      },
+      {
+        "sample_id": "EQAS",
+        "assay": "T3",
+        "rlu": "453795",
+        "rlu_cv": "0",
+        "conc": "1.11 ng/mL",
+        "flag": "",
+        "finish": "2025-10-06 11:16:05"
+      },
+      {
+        "sample_id": "EQAS",
+        "assay": "FSH",
+        "rlu": "27287",
+        "rlu_cv": "0",
+        "conc": "7.80 mIU/mL",
+        "flag": "",
+        "finish": "2025-10-06 11:17:49"
+      },
+      {
+        "sample_id": "EQAS",
+        "assay": "TSH",
+        "rlu": "48784",
+        "rlu_cv": "0",
+        "conc": "1.12 uIU/mL",
+        "flag": "",
+        "finish": "2025-10-06 11:19:02"
+      },
+      {
+        "sample_id": "EQAS",
+        "assay": "T4",
+        "rlu": "93667",
+        "rlu_cv": "0",
+        "conc": "7.23 ug/dl",
+        "flag": "",
+        "finish": "2025-10-06 11:20:50"
+      }
+    ],
+    "start": "11:13:33",
+    "end": "11:20:50",
+    "iqc": "09:56:52",
+    "cal": "\u2014"
+  }
+]

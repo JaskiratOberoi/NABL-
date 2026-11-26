@@ -20,10 +20,10 @@ ROOT = Path(__file__).resolve().parents[1]
 PARSED = ROOT / "_parsed"
 OUT_PDF = ROOT / "Retained Sample 2026.pdf"
 PREC_GEN = Path(
-    "/Users/jas/Work/NABL 2026/docs/Clinical Biochem : Precision Testing/_assets/generate_precision.py"
+    "/Users/jas/Work/NABL 2026/docs/Clinical Biochemistry/Clinical Biochem : Precision Testing/_assets/generate_precision.py"
 )
 PREC_JSON = Path(
-    "/Users/jas/Work/NABL 2026/docs/Clinical Biochem : Precision Testing/_parsed/events.json"
+    "/Users/jas/Work/NABL 2026/docs/Clinical Biochemistry/Clinical Biochem : Precision Testing/_parsed/events.json"
 )
 
 spec = importlib.util.spec_from_file_location("prec_gen", PREC_GEN)

@@ -15,6 +15,9 @@ OUT = ASSETS.parent
 QCDART = ASSETS / "qdart_logo_tight.png"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 FIXED = json.loads((ASSETS / "fixed-mean-sd-lot52312044.json").read_text())
+MM = json.loads((ASSETS / "canonical-minmax-2026.json").read_text())
+RENDER_LJ = {"OCTOBER 2026"}
+OLD_LOT_END = date(2026, 10, 28)  # 29 Oct onwards is lot 32609123
 
 NEW_LOT, NEW_EXP_LJ = "52312044", "30/11/2026"
 COPYRIGHT = "© Copyright 2025 Steller Infomatica. All rights reserved."
@@ -24,7 +27,7 @@ CONTACT = "SHIPRA | M: 9511018366"
 INSTRUMENT = "Agappe | TMS 30i"
 LOT_LINE = f"Agappe | Qualicheck Control | {NEW_LOT} | {NEW_EXP_LJ}"
 METHOD = "Clinical Chemistry"
-HOLIDAYS = {date(2025,10,20), date(2026,1,26), date(2026,3,4), date(2026,8,15)}
+HOLIDAYS = {date(2025,10,20), date(2026,1,26), date(2026,3,4), date(2026,8,15), date(2026,11,8)}
 
 TESTS = [
     ("GLU","Glucose","MG/DL"), ("CHOL","Cholesterol","MG/DL"), ("TGL","Triglycerides","MG/DL"),
@@ -79,7 +82,8 @@ def fmt_num(x, mean):
 def cv_pct(values):
     return statistics.stdev(values)/statistics.mean(values)*100
 
-def svg_chart(points, mean, sd, level_name, n, cv, x_start, x_end, mean_s, sd_s, month_cv, cum_cv):
+def svg_chart(points, mean, sd, level_name, n, cv, x_start, x_end, mean_s, sd_s, month_cv, cum_cv,
+              mfr_lo=None, mfr_hi=None):
     W,H=720,132; ML,MR,MT,MB=50,58,6,20
     span=max(sd, abs(mean)*0.01, 1e-6)
     hi=max([3.5]+[(v-mean)/span+0.4 for _,v in points])
@@ -109,7 +113,9 @@ def svg_chart(points, mean, sd, level_name, n, cv, x_start, x_end, mean_s, sd_s,
         coords=" ".join(f"{xx(d):.2f},{yx(v):.2f}" for d,v in points)
         parts.append(f'<polyline points="{coords}" fill="none" stroke="{C_LINE}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>')
         for d,v in points:
-            parts.append(f'<circle cx="{xx(d):.2f}" cy="{yx(v):.2f}" r="3.3" fill="{C_PT}" stroke="{C_PT_EDGE}" stroke-width="0.85"/>')
+            oor = mfr_lo is not None and mfr_hi is not None and (v < mfr_lo or v > mfr_hi)
+            fill, edge = ("#EF9A9A", "#C62828") if oor else (C_PT, C_PT_EDGE)
+            parts.append(f'<circle cx="{xx(d):.2f}" cy="{yx(v):.2f}" r="3.3" fill="{fill}" stroke="{edge}" stroke-width="0.85"/>')
     for t in x_tick_dates(x_start,x_end):
         x=xx(t)
         parts.append(f'<line x1="{x:.2f}" y1="{MT+ph}" x2="{x:.2f}" y2="{MT+ph+3.5}" stroke="#9E9E9E" stroke-width="1"/>')
@@ -228,7 +234,7 @@ def summary_html(rows, months, rf, rt):
 <tr><td class="lab">Instrument Information</td><td>{INSTRUMENT} | {METHOD}</td></tr>
 </table>
 <table class="cv"><tr><th>Test</th><th>Level</th><th>Fixed CV %</th>{head}</tr>{n_row}{"".join(body)}</table>
-<div class="note">Cumulative CV % = SD / mean x 100 of all QC results from {rf} to the end of each month. Fixed CV % is from the New Lot Fixed Mean Form.</div>
+<div class="note">Cumulative CV % = SD / mean x 100 of all QC results from {rf} to the end of each month. Fixed CV % is from the New Lot Fixed Mean Form. Points outside the Qualicheck insert range are shown in red.</div>
 <div class="signs"><div>Comments ____________________</div><div>Reviewed by ____________________</div><div>Sign &amp; Date ____________________</div></div>
 <div class="copy">{COPYRIGHT}</div>
 </body></html>"""
@@ -243,6 +249,9 @@ for label, stems in LJ_MONTHS:
         for lv in ("NORM","PATH"):
             for d,items in data[lv].items():
                 merged[lv].setdefault(d,{}).update(items)
+    if label=="OCTOBER 2026":
+        for lv in ("NORM","PATH"):
+            merged[lv]={d:v for d,v in merged[lv].items() if d<=OLD_LOT_END}
     days=sorted(set(merged["NORM"])|set(merged["PATH"]))
     x0,x1=min(days),max(days)
     cal0=date(x0.year,x0.month,1); cal1=date(x0.year,x0.month,calendar.monthrange(x0.year,x0.month)[1])
@@ -260,10 +269,13 @@ for label, stems in LJ_MONTHS:
             cum[lv][assay].extend(v for _,v in pts)
             cum_cv,cum_n=cv_pct(cum[lv][assay]),len(cum[lv][assay])
             cum_rows[lv][assay][label]=(cum_cv,cum_n)
-            return svg_chart(pts,mean,sd,level_name,len(pts),sd/mean*100,a0,a1,mean_s,sd_s,month_cv,cum_cv)
+            mfr=MM[lv][assay]
+            return svg_chart(pts,mean,sd,level_name,len(pts),sd/mean*100,a0,a1,mean_s,sd_s,month_cv,cum_cv,
+                             mfr["min"], mfr["max"])
         pages.append(page_html(i,tname,unit,rf,rt,chart("NORM","Level 1"),chart("PATH","Level 2")))
-    html=f"<!DOCTYPE html><html><head><meta charset='utf-8'/><style>{CSS}</style></head><body>{''.join(pages)}</body></html>"
-    render_pdf(html, OUT/f"QCDart LJ Chart Report - {label}.pdf")
+    if RENDER_LJ is None or label in RENDER_LJ:
+        html=f"<!DOCTYPE html><html><head><meta charset='utf-8'/><style>{CSS}</style></head><body>{''.join(pages)}</body></html>"
+        render_pdf(html, OUT/f"QCDart LJ Chart Report - {label}.pdf")
 
 render_pdf(summary_html(cum_rows,[m for m,_ in LJ_MONTHS],lot_start.strftime("%d/%m/%Y"),rt),
            OUT/f"QCDart Cumulative CV Report - Lot {NEW_LOT}.pdf")

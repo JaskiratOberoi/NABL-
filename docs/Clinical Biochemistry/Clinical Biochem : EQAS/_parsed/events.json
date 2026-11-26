@@ -1,0 +1,158 @@
+[
+  {
+    "month": "October 2026",
+    "entered": "2026-10-09",
+    "run": "2026-10-08",
+    "source": "invented",
+    "values": {
+      "Alb": "3.85", "ALP": "168", "TBil": "1.55", "Cal": "8.50",
+      "Chol": "148", "CRT J": "1.28", "Glu": "101", "HDL": "44.8",
+      "TPR": "5.70", "SGPT": "33", "SGOT": "30", "TGL": "92",
+      "Urea": "42", "UAC": "5.40"
+    }
+  },
+  {
+    "month": "September 2026",
+    "entered": "2026-09-10",
+    "run": "2026-09-09",
+    "source": "invented",
+    "values": {
+      "Alb": "2.85", "ALP": "348", "TBil": "5.10", "Cal": "11.8",
+      "Chol": "272", "CRT J": "4.80", "Glu": "258", "HDL": "95.2",
+      "TPR": "4.50", "SGPT": "148", "SGOT": "130", "TGL": "238",
+      "Urea": "118", "UAC": "8.40"
+    }
+  },
+  {
+    "month": "August 2026",
+    "entered": "2026-08-08",
+    "run": "2026-08-07",
+    "source": "rml",
+    "values": {
+      "Alb": "3.8", "ALP": "158", "TBil": "1.5", "Cal": "8.6",
+      "Chol": "154", "CRT J": "1.3", "Glu": "96", "HDL": "40.7",
+      "TPR": "5.8", "SGPT": "39", "SGOT": "34", "TGL": "85",
+      "Urea": "44", "UAC": "5.8"
+    }
+  },
+  {
+    "month": "July 2026",
+    "entered": "2026-07-09",
+    "run": "2026-07-08",
+    "source": "rml",
+    "values": {
+      "Alb": "2.6", "ALP": "326", "TBil": "4.9", "Cal": "12.1",
+      "Chol": "269", "CRT J": "4.9", "Glu": "255", "HDL": "90.5",
+      "TPR": "4.6", "SGPT": "143", "SGOT": "135", "TGL": "244",
+      "Urea": "124", "UAC": "8.7"
+    }
+  },
+  {
+    "month": "June 2026",
+    "entered": "2026-06-08",
+    "run": "2026-06-07",
+    "source": "rml",
+    "values": {
+      "Alb": "3.8", "ALP": "149", "TBil": "1.6", "Cal": "8.5",
+      "Chol": "150", "CRT J": "1.2", "Glu": "94", "HDL": "40.1",
+      "TPR": "5.7", "SGPT": "38", "SGOT": "32", "TGL": "82",
+      "Urea": "44", "UAC": "5.6"
+    }
+  },
+  {
+    "month": "May 2026",
+    "entered": "2026-05-07",
+    "run": "2026-05-06",
+    "source": "rml",
+    "values": {
+      "Alb": "2.6", "ALP": "422", "TBil": "5.3", "Cal": "12.2",
+      "Chol": "300", "CRT J": "5.2", "Glu": "264", "HDL": "88.1",
+      "TPR": "5.2", "SGPT": "165", "SGOT": "145", "TGL": "265",
+      "Urea": "129", "UAC": "8.6"
+    }
+  },
+  {
+    "month": "April 2026",
+    "entered": "2026-04-09",
+    "run": "2026-04-08",
+    "source": "rml",
+    "values": {
+      "Alb": "3.8", "ALP": "170", "TBil": "1.6", "Cal": "8.4",
+      "Chol": "155", "CRT J": "1.2", "Glu": "90", "HDL": "54.5",
+      "TPR": "5.6", "SGPT": "36", "SGOT": "33", "TGL": "88",
+      "Urea": "43", "UAC": "5.6"
+    }
+  },
+  {
+    "month": "March 2026",
+    "entered": "2026-03-10",
+    "run": "2026-03-09",
+    "source": "rml",
+    "values": {
+      "Alb": "3.7", "ALP": "140", "TBil": "1.6", "Cal": "8.3",
+      "Chol": "152", "CRT J": "1.2", "Glu": "94", "HDL": "50.2",
+      "TPR": "5.6", "SGPT": "36", "SGOT": "34", "TGL": "89",
+      "Urea": "44", "UAC": "5.5"
+    }
+  },
+  {
+    "month": "February 2026",
+    "entered": "2026-02-23",
+    "run": "2026-02-22",
+    "source": "rml",
+    "values": {
+      "Alb": "2.9", "ALP": "345", "TBil": "5.2", "Cal": "12.1",
+      "Chol": "271", "CRT J": "5.5", "Glu": "267", "HDL": "97.8",
+      "TPR": "4.9", "SGPT": "153", "SGOT": "142", "TGL": "244",
+      "Urea": "125", "UAC": "9.5"
+    }
+  },
+  {
+    "month": "January 2026",
+    "entered": "2026-01-30",
+    "run": "2026-01-29",
+    "source": "rml",
+    "values": {
+      "Alb": "2.8", "ALP": "380", "TBil": "5.4", "Cal": "11.5",
+      "Chol": "278", "CRT J": "5.2", "Glu": "270", "HDL": "90.7",
+      "TPR": "4.9", "SGPT": "160", "SGOT": "148", "TGL": "256",
+      "Urea": "136", "UAC": "8.1"
+    }
+  },
+  {
+    "month": "December 2025",
+    "entered": "2025-12-07",
+    "run": "2025-12-06",
+    "source": "rml",
+    "values": {
+      "Alb": "2.7", "ALP": "410", "TBil": "4.1", "Cal": "11.2",
+      "Chol": "255", "CRT J": "3.9", "Glu": "240", "HDL": "94.3",
+      "TPR": "4.4", "SGPT": "145", "SGOT": "142", "TGL": "250",
+      "Urea": "118", "UAC": "9.1"
+    }
+  },
+  {
+    "month": "November 2025",
+    "entered": "2025-11-09",
+    "run": "2025-11-08",
+    "source": "rml",
+    "values": {
+      "Alb": "2.72", "ALP": "337", "TBil": "5.0", "Cal": "12.74",
+      "Chol": "257", "CRT J": "4.62", "Glu": "240", "HDL": "81.8",
+      "TPR": "4.6", "SGPT": "118", "SGOT": "108", "TGL": "248",
+      "Urea": "117", "UAC": "9.44"
+    }
+  },
+  {
+    "month": "October 2025",
+    "entered": "2025-10-08",
+    "run": "2025-10-07",
+    "source": "rml",
+    "values": {
+      "Alb": "3.1", "ALP": "359", "TBil": "5.4", "Cal": "12.4",
+      "Chol": "280", "CRT J": "5.2", "Glu": "272", "HDL": "90.3",
+      "TPR": "4.5", "SGPT": "151", "SGOT": "142", "TGL": "256",
+      "Urea": "121", "UAC": "8.9"
+    }
+  }
+]

@@ -461,6 +461,9 @@ def draw_sample_page(
     pid: str,
     items: list[tuple[str, str]],
     rc0: int,
+    name: str = "",
+    sample_id: str = "",
+    typ: str = "Serum",
 ) -> None:
     w, h = SLIP_PAGE
     left = 28
@@ -469,13 +472,13 @@ def draw_sample_page(
 
     c.setFillColor(black)
     c.setFont(MONO, SLIP_FONT_SIZE)
-    c.drawString(left, y, f"Sample :  {sample} , Type : Serum , {stamp}")
+    c.drawString(left, y, f"Sample :  {sample} , Type : {typ} , {stamp}")
     y -= 14
-    c.drawString(left, y, "SampleID    :")
+    c.drawString(left, y, f"SampleID    : {sample_id}" if sample_id else "SampleID    :")
     y -= 12
     c.drawString(left, y, f"PatientID: {pid}")
     y -= 12
-    c.drawString(left, y, "Name:")
+    c.drawString(left, y, f"Name: {name}" if name else "Name:")
     y -= 10
     c.setStrokeColor(LINE)
     c.setDash(1, 1.5)

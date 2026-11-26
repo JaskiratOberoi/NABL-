@@ -1,0 +1,62 @@
+[
+  {
+    "file": "iqc-recal-2026-06-12-T3",
+    "kind": "calibration",
+    "datetime": "2026-06-12 11:35:18",
+    "note": "After morning IQC (ended 09:59). Before in-range L2 T3 re-run finish 11:57:51 / print 14:30:40.",
+    "rows": [
+      {
+        "reagent": "TT3 II",
+        "lot": "001230221",
+        "kit": "32819",
+        "cal1": "548871",
+        "cal2": "39102"
+      }
+    ]
+  },
+  {
+    "file": "iqc-recal-2026-06-10-TEST",
+    "kind": "calibration",
+    "datetime": "2026-06-10 11:32:41",
+    "note": "After morning IQC (ended 09:52). Before in-range L2 TEST re-run finish 11:53:58 / print 15:22:30.",
+    "rows": [
+      {
+        "reagent": "TEST II",
+        "lot": "016230421",
+        "kit": "11477",
+        "cal1": "579204",
+        "cal2": "36488"
+      }
+    ]
+  },
+  {
+    "file": "iqc-recal-2026-05-12-PRL",
+    "kind": "calibration",
+    "datetime": "2026-05-12 11:34:06",
+    "note": "Form is dated 13/5/26; Maglumi re-run slip is 12 May 11:56:44 / 14:51:35. Cal follows that re-run. After morning IQC (ended 09:57).",
+    "rows": [
+      {
+        "reagent": "PRL II",
+        "lot": "013230321",
+        "kit": "20339",
+        "cal1": "34188",
+        "cal2": "1472156"
+      }
+    ]
+  },
+  {
+    "file": "iqc-recal-2026-05-08-BHCG",
+    "kind": "calibration",
+    "datetime": "2026-05-08 11:38:52",
+    "note": "After morning IQC (ended 09:58). Before in-range L1 BHCG re-run finish 12:01:37 / print 14:29:20.",
+    "rows": [
+      {
+        "reagent": "T-BHCG II",
+        "lot": "017230221",
+        "kit": "25709",
+        "cal1": "11294",
+        "cal2": "1564081"
+      }
+    ]
+  }
+]

@@ -1,0 +1,1364 @@
+[
+  {
+    "file": "2026-11-25-alb",
+    "kind": "10d",
+    "rows": [
+      {
+        "datetime": "25-11-2026 08:52:03",
+        "item": "ALB",
+        "specimen": "Serum",
+        "lot": "9285",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.9071"
+      },
+      {
+        "datetime": "25-11-2026 08:51:37",
+        "item": "ALB",
+        "specimen": "Serum",
+        "lot": "9285",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0124"
+      }
+    ]
+  },
+  {
+    "file": "2026-11-21-7d",
+    "kind": "7d",
+    "rows": [
+      {
+        "datetime": "21-11-2026 08:49:43",
+        "item": "TPR",
+        "specimen": "Serum",
+        "lot": "0241",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.3630"
+      },
+      {
+        "datetime": "21-11-2026 08:49:17",
+        "item": "TPR",
+        "specimen": "Serum",
+        "lot": "0241",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0078"
+      },
+      {
+        "datetime": "21-11-2026 08:48:49",
+        "item": "ALP IFCC",
+        "specimen": "Serum",
+        "lot": "0061",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0342"
+      },
+      {
+        "datetime": "21-11-2026 08:48:23",
+        "item": "ALP IFCC",
+        "specimen": "Serum",
+        "lot": "0061",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0017"
+      },
+      {
+        "datetime": "21-11-2026 08:47:55",
+        "item": "CAL A",
+        "specimen": "Serum",
+        "lot": "8267",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.7404"
+      },
+      {
+        "datetime": "21-11-2026 08:47:27",
+        "item": "CAL A",
+        "specimen": "Serum",
+        "lot": "8267",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0007"
+      }
+    ]
+  },
+  {
+    "file": "2026-11-16-15d",
+    "kind": "15d",
+    "rows": [
+      {
+        "datetime": "16-11-2026 08:50:59",
+        "item": "CRT J",
+        "specimen": "Serum",
+        "lot": "6052",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0709"
+      },
+      {
+        "datetime": "16-11-2026 08:50:33",
+        "item": "CRT J",
+        "specimen": "Serum",
+        "lot": "6052",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0003"
+      },
+      {
+        "datetime": "16-11-2026 08:50:05",
+        "item": "BIL T",
+        "specimen": "Serum",
+        "lot": "0165",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.1512"
+      },
+      {
+        "datetime": "16-11-2026 08:49:38",
+        "item": "BIL T",
+        "specimen": "Serum",
+        "lot": "0165",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0004"
+      },
+      {
+        "datetime": "16-11-2026 08:49:10",
+        "item": "BIL D",
+        "specimen": "Serum",
+        "lot": "0338",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0641"
+      },
+      {
+        "datetime": "16-11-2026 08:48:44",
+        "item": "BIL D",
+        "specimen": "Serum",
+        "lot": "0338",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0001"
+      }
+    ]
+  },
+  {
+    "file": "2026-11-15-alb",
+    "kind": "10d",
+    "rows": [
+      {
+        "datetime": "15-11-2026 08:51:49",
+        "item": "ALB",
+        "specimen": "Serum",
+        "lot": "9285",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.9093"
+      },
+      {
+        "datetime": "15-11-2026 08:51:23",
+        "item": "ALB",
+        "specimen": "Serum",
+        "lot": "9285",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0120"
+      }
+    ]
+  },
+  {
+    "file": "2026-11-14-7d",
+    "kind": "7d",
+    "rows": [
+      {
+        "datetime": "14-11-2026 08:49:44",
+        "item": "TPR",
+        "specimen": "Serum",
+        "lot": "0241",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.3636"
+      },
+      {
+        "datetime": "14-11-2026 08:49:18",
+        "item": "TPR",
+        "specimen": "Serum",
+        "lot": "0241",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0081"
+      },
+      {
+        "datetime": "14-11-2026 08:48:52",
+        "item": "ALP IFCC",
+        "specimen": "Serum",
+        "lot": "0061",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0332"
+      },
+      {
+        "datetime": "14-11-2026 08:48:26",
+        "item": "ALP IFCC",
+        "specimen": "Serum",
+        "lot": "0061",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0022"
+      },
+      {
+        "datetime": "14-11-2026 08:48:00",
+        "item": "CAL A",
+        "specimen": "Serum",
+        "lot": "8267",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.7448"
+      },
+      {
+        "datetime": "14-11-2026 08:47:32",
+        "item": "CAL A",
+        "specimen": "Serum",
+        "lot": "8267",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0008"
+      }
+    ]
+  },
+  {
+    "file": "2026-11-14-20d",
+    "kind": "20d",
+    "rows": [
+      {
+        "datetime": "14-11-2026 08:45:38",
+        "item": "SGOT",
+        "specimen": "Serum",
+        "lot": "0140",
+        "tray": "C1",
+        "pos": "2",
+        "result": "-0.0229"
+      },
+      {
+        "datetime": "14-11-2026 08:45:11",
+        "item": "SGOT",
+        "specimen": "Serum",
+        "lot": "0140",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0006"
+      },
+      {
+        "datetime": "14-11-2026 08:44:43",
+        "item": "SGPT",
+        "specimen": "Serum",
+        "lot": "0273",
+        "tray": "C1",
+        "pos": "2",
+        "result": "-0.0214"
+      },
+      {
+        "datetime": "14-11-2026 08:44:15",
+        "item": "SGPT",
+        "specimen": "Serum",
+        "lot": "0273",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0015"
+      },
+      {
+        "datetime": "14-11-2026 08:43:49",
+        "item": "GGT",
+        "specimen": "Serum",
+        "lot": "0027",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0634"
+      },
+      {
+        "datetime": "14-11-2026 08:43:21",
+        "item": "GGT",
+        "specimen": "Serum",
+        "lot": "0027",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0012"
+      },
+      {
+        "datetime": "14-11-2026 08:42:55",
+        "item": "CHOL",
+        "specimen": "Serum",
+        "lot": "8012",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.2259"
+      },
+      {
+        "datetime": "14-11-2026 08:42:27",
+        "item": "CHOL",
+        "specimen": "Serum",
+        "lot": "8012",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0005"
+      },
+      {
+        "datetime": "14-11-2026 08:41:59",
+        "item": "TGL",
+        "specimen": "Serum",
+        "lot": "9317",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.2068"
+      },
+      {
+        "datetime": "14-11-2026 08:41:33",
+        "item": "TGL",
+        "specimen": "Serum",
+        "lot": "9317",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0003"
+      },
+      {
+        "datetime": "14-11-2026 08:41:06",
+        "item": "UREA UV",
+        "specimen": "Serum",
+        "lot": "9159",
+        "tray": "C1",
+        "pos": "2",
+        "result": "-0.2903"
+      },
+      {
+        "datetime": "14-11-2026 08:40:39",
+        "item": "UREA UV",
+        "specimen": "Serum",
+        "lot": "9159",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0146"
+      },
+      {
+        "datetime": "14-11-2026 08:40:11",
+        "item": "UAC",
+        "specimen": "Serum",
+        "lot": "8455",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0660"
+      },
+      {
+        "datetime": "14-11-2026 08:39:44",
+        "item": "UAC",
+        "specimen": "Serum",
+        "lot": "8455",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0001"
+      },
+      {
+        "datetime": "14-11-2026 08:39:16",
+        "item": "GLU",
+        "specimen": "Serum",
+        "lot": "8527",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.4850"
+      },
+      {
+        "datetime": "14-11-2026 08:38:50",
+        "item": "GLU",
+        "specimen": "Serum",
+        "lot": "8527",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0003"
+      }
+    ]
+  },
+  {
+    "file": "2026-11-07-7d",
+    "kind": "7d",
+    "rows": [
+      {
+        "datetime": "07-11-2026 08:49:52",
+        "item": "TPR",
+        "specimen": "Serum",
+        "lot": "0241",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.3611"
+      },
+      {
+        "datetime": "07-11-2026 08:49:25",
+        "item": "TPR",
+        "specimen": "Serum",
+        "lot": "0241",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0077"
+      },
+      {
+        "datetime": "07-11-2026 08:48:57",
+        "item": "ALP IFCC",
+        "specimen": "Serum",
+        "lot": "0061",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0335"
+      },
+      {
+        "datetime": "07-11-2026 08:48:30",
+        "item": "ALP IFCC",
+        "specimen": "Serum",
+        "lot": "0061",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0017"
+      },
+      {
+        "datetime": "07-11-2026 08:48:02",
+        "item": "CAL A",
+        "specimen": "Serum",
+        "lot": "8267",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.7461"
+      },
+      {
+        "datetime": "07-11-2026 08:47:34",
+        "item": "CAL A",
+        "specimen": "Serum",
+        "lot": "8267",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0010"
+      }
+    ]
+  },
+  {
+    "file": "2026-11-05-alb",
+    "kind": "10d",
+    "rows": [
+      {
+        "datetime": "05-11-2026 08:51:41",
+        "item": "ALB",
+        "specimen": "Serum",
+        "lot": "9285",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.9148"
+      },
+      {
+        "datetime": "05-11-2026 08:51:15",
+        "item": "ALB",
+        "specimen": "Serum",
+        "lot": "9285",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0121"
+      }
+    ]
+  },
+  {
+    "file": "2026-11-01-15d",
+    "kind": "15d",
+    "rows": [
+      {
+        "datetime": "01-11-2026 08:50:58",
+        "item": "CRT J",
+        "specimen": "Serum",
+        "lot": "6052",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0711"
+      },
+      {
+        "datetime": "01-11-2026 08:50:32",
+        "item": "CRT J",
+        "specimen": "Serum",
+        "lot": "6052",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0001"
+      },
+      {
+        "datetime": "01-11-2026 08:50:04",
+        "item": "BIL T",
+        "specimen": "Serum",
+        "lot": "0165",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.1514"
+      },
+      {
+        "datetime": "01-11-2026 08:49:36",
+        "item": "BIL T",
+        "specimen": "Serum",
+        "lot": "0165",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0005"
+      },
+      {
+        "datetime": "01-11-2026 08:49:09",
+        "item": "BIL D",
+        "specimen": "Serum",
+        "lot": "0338",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0646"
+      },
+      {
+        "datetime": "01-11-2026 08:48:43",
+        "item": "BIL D",
+        "specimen": "Serum",
+        "lot": "0338",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0003"
+      }
+    ]
+  },
+  {
+    "file": "2026-10-31-7d",
+    "kind": "7d",
+    "rows": [
+      {
+        "datetime": "31-10-2026 08:49:34",
+        "item": "TPR",
+        "specimen": "Serum",
+        "lot": "0241",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.3570"
+      },
+      {
+        "datetime": "31-10-2026 08:49:08",
+        "item": "TPR",
+        "specimen": "Serum",
+        "lot": "0241",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0075"
+      },
+      {
+        "datetime": "31-10-2026 08:48:42",
+        "item": "ALP IFCC",
+        "specimen": "Serum",
+        "lot": "0061",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0341"
+      },
+      {
+        "datetime": "31-10-2026 08:48:16",
+        "item": "ALP IFCC",
+        "specimen": "Serum",
+        "lot": "0061",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0019"
+      },
+      {
+        "datetime": "31-10-2026 08:47:48",
+        "item": "CAL A",
+        "specimen": "Serum",
+        "lot": "8267",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.7426"
+      },
+      {
+        "datetime": "31-10-2026 08:47:20",
+        "item": "CAL A",
+        "specimen": "Serum",
+        "lot": "8267",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0009"
+      }
+    ]
+  },
+  {
+    "file": "2026-10-26-alb",
+    "kind": "10d",
+    "rows": [
+      {
+        "datetime": "26-10-2026 08:51:41",
+        "item": "ALB",
+        "specimen": "Serum",
+        "lot": "9285",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.9107"
+      },
+      {
+        "datetime": "26-10-2026 08:51:13",
+        "item": "ALB",
+        "specimen": "Serum",
+        "lot": "9285",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0118"
+      }
+    ]
+  },
+  {
+    "file": "2026-10-25-20d",
+    "kind": "20d",
+    "rows": [
+      {
+        "datetime": "25-10-2026 08:57:01",
+        "item": "SGOT",
+        "specimen": "Serum",
+        "lot": "0140",
+        "tray": "C1",
+        "pos": "2",
+        "result": "-0.0213"
+      },
+      {
+        "datetime": "25-10-2026 08:56:34",
+        "item": "SGOT",
+        "specimen": "Serum",
+        "lot": "0140",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0006"
+      },
+      {
+        "datetime": "25-10-2026 08:56:06",
+        "item": "SGPT",
+        "specimen": "Serum",
+        "lot": "0273",
+        "tray": "C1",
+        "pos": "2",
+        "result": "-0.0215"
+      },
+      {
+        "datetime": "25-10-2026 08:55:40",
+        "item": "SGPT",
+        "specimen": "Serum",
+        "lot": "0273",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0011"
+      },
+      {
+        "datetime": "25-10-2026 08:55:12",
+        "item": "GGT",
+        "specimen": "Serum",
+        "lot": "0027",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0632"
+      },
+      {
+        "datetime": "25-10-2026 08:54:46",
+        "item": "GGT",
+        "specimen": "Serum",
+        "lot": "0027",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0016"
+      },
+      {
+        "datetime": "25-10-2026 08:54:18",
+        "item": "CHOL",
+        "specimen": "Serum",
+        "lot": "8012",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.2239"
+      },
+      {
+        "datetime": "25-10-2026 08:53:52",
+        "item": "CHOL",
+        "specimen": "Serum",
+        "lot": "8012",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0007"
+      },
+      {
+        "datetime": "25-10-2026 08:53:25",
+        "item": "TGL",
+        "specimen": "Serum",
+        "lot": "9317",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.2046"
+      },
+      {
+        "datetime": "25-10-2026 08:52:58",
+        "item": "TGL",
+        "specimen": "Serum",
+        "lot": "9317",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0001"
+      },
+      {
+        "datetime": "25-10-2026 08:52:31",
+        "item": "UREA UV",
+        "specimen": "Serum",
+        "lot": "9159",
+        "tray": "C1",
+        "pos": "2",
+        "result": "-0.2965"
+      },
+      {
+        "datetime": "25-10-2026 08:52:05",
+        "item": "UREA UV",
+        "specimen": "Serum",
+        "lot": "9159",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0147"
+      },
+      {
+        "datetime": "25-10-2026 08:51:37",
+        "item": "UAC",
+        "specimen": "Serum",
+        "lot": "8455",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0655"
+      },
+      {
+        "datetime": "25-10-2026 08:51:09",
+        "item": "UAC",
+        "specimen": "Serum",
+        "lot": "8455",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0007"
+      },
+      {
+        "datetime": "25-10-2026 08:50:41",
+        "item": "GLU",
+        "specimen": "Serum",
+        "lot": "8527",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.4977"
+      },
+      {
+        "datetime": "25-10-2026 08:50:15",
+        "item": "GLU",
+        "specimen": "Serum",
+        "lot": "8527",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0004"
+      }
+    ]
+  },
+  {
+    "file": "2026-10-24-7d",
+    "kind": "7d",
+    "rows": [
+      {
+        "datetime": "24-10-2026 08:49:21",
+        "item": "TPR",
+        "specimen": "Serum",
+        "lot": "0241",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.3671"
+      },
+      {
+        "datetime": "24-10-2026 08:48:54",
+        "item": "TPR",
+        "specimen": "Serum",
+        "lot": "0241",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0076"
+      },
+      {
+        "datetime": "24-10-2026 08:48:27",
+        "item": "ALP IFCC",
+        "specimen": "Serum",
+        "lot": "0061",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0333"
+      },
+      {
+        "datetime": "24-10-2026 08:48:01",
+        "item": "ALP IFCC",
+        "specimen": "Serum",
+        "lot": "0061",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0020"
+      },
+      {
+        "datetime": "24-10-2026 08:47:35",
+        "item": "CAL A",
+        "specimen": "Serum",
+        "lot": "8267",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.7494"
+      },
+      {
+        "datetime": "24-10-2026 08:47:09",
+        "item": "CAL A",
+        "specimen": "Serum",
+        "lot": "8267",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0005"
+      }
+    ]
+  },
+  {
+    "file": "2026-10-23-glu-recal",
+    "kind": "iqc-recal",
+    "rows": [
+      {
+        "datetime": "23-10-2026 09:14:48",
+        "item": "GLU",
+        "specimen": "Serum",
+        "lot": "8527",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.4923"
+      },
+      {
+        "datetime": "23-10-2026 09:14:22",
+        "item": "GLU",
+        "specimen": "Serum",
+        "lot": "8527",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0003"
+      }
+    ]
+  },
+  {
+    "file": "2026-10-17-7d",
+    "kind": "7d",
+    "rows": [
+      {
+        "datetime": "17-10-2026 08:50:02",
+        "item": "TPR",
+        "specimen": "Serum",
+        "lot": "0241",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.3589"
+      },
+      {
+        "datetime": "17-10-2026 08:49:36",
+        "item": "TPR",
+        "specimen": "Serum",
+        "lot": "0241",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0080"
+      },
+      {
+        "datetime": "17-10-2026 08:49:09",
+        "item": "ALP IFCC",
+        "specimen": "Serum",
+        "lot": "0061",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0334"
+      },
+      {
+        "datetime": "17-10-2026 08:48:41",
+        "item": "ALP IFCC",
+        "specimen": "Serum",
+        "lot": "0061",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0025"
+      },
+      {
+        "datetime": "17-10-2026 08:48:14",
+        "item": "CAL A",
+        "specimen": "Serum",
+        "lot": "8267",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.7361"
+      },
+      {
+        "datetime": "17-10-2026 08:47:47",
+        "item": "CAL A",
+        "specimen": "Serum",
+        "lot": "8267",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0006"
+      }
+    ]
+  },
+  {
+    "file": "2026-10-17-15d",
+    "kind": "15d",
+    "rows": [
+      {
+        "datetime": "17-10-2026 08:44:45",
+        "item": "CRT J",
+        "specimen": "Serum",
+        "lot": "6052",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0710"
+      },
+      {
+        "datetime": "17-10-2026 08:44:17",
+        "item": "CRT J",
+        "specimen": "Serum",
+        "lot": "6052",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0006"
+      },
+      {
+        "datetime": "17-10-2026 08:43:51",
+        "item": "BIL T",
+        "specimen": "Serum",
+        "lot": "0165",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.1538"
+      },
+      {
+        "datetime": "17-10-2026 08:43:24",
+        "item": "BIL T",
+        "specimen": "Serum",
+        "lot": "0165",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0000"
+      },
+      {
+        "datetime": "17-10-2026 08:42:58",
+        "item": "BIL D",
+        "specimen": "Serum",
+        "lot": "0338",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0654"
+      },
+      {
+        "datetime": "17-10-2026 08:42:31",
+        "item": "BIL D",
+        "specimen": "Serum",
+        "lot": "0338",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0005"
+      }
+    ]
+  },
+  {
+    "file": "2026-10-16-alb",
+    "kind": "10d",
+    "rows": [
+      {
+        "datetime": "16-10-2026 08:52:19",
+        "item": "ALB",
+        "specimen": "Serum",
+        "lot": "9285",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.9177"
+      },
+      {
+        "datetime": "16-10-2026 08:51:51",
+        "item": "ALB",
+        "specimen": "Serum",
+        "lot": "9285",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0121"
+      }
+    ]
+  },
+  {
+    "file": "2026-10-10-7d",
+    "kind": "7d",
+    "rows": [
+      {
+        "datetime": "10-10-2026 08:49:27",
+        "item": "TPR",
+        "specimen": "Serum",
+        "lot": "0241",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.3627"
+      },
+      {
+        "datetime": "10-10-2026 08:48:59",
+        "item": "TPR",
+        "specimen": "Serum",
+        "lot": "0241",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0083"
+      },
+      {
+        "datetime": "10-10-2026 08:48:31",
+        "item": "ALP IFCC",
+        "specimen": "Serum",
+        "lot": "0061",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0333"
+      },
+      {
+        "datetime": "10-10-2026 08:48:05",
+        "item": "ALP IFCC",
+        "specimen": "Serum",
+        "lot": "0061",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0017"
+      },
+      {
+        "datetime": "10-10-2026 08:47:39",
+        "item": "CAL A",
+        "specimen": "Serum",
+        "lot": "8267",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.7407"
+      },
+      {
+        "datetime": "10-10-2026 08:47:12",
+        "item": "CAL A",
+        "specimen": "Serum",
+        "lot": "8267",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0009"
+      }
+    ]
+  },
+  {
+    "file": "2026-10-08-sgpt-recal",
+    "kind": "iqc-recal",
+    "rows": [
+      {
+        "datetime": "08-10-2026 09:08:42",
+        "item": "SGPT",
+        "specimen": "Serum",
+        "lot": "0273",
+        "tray": "C1",
+        "pos": "2",
+        "result": "-0.0219"
+      },
+      {
+        "datetime": "08-10-2026 09:08:14",
+        "item": "SGPT",
+        "specimen": "Serum",
+        "lot": "0273",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0009"
+      }
+    ]
+  },
+  {
+    "file": "2026-10-06-alb",
+    "kind": "10d",
+    "rows": [
+      {
+        "datetime": "06-10-2026 08:51:54",
+        "item": "ALB",
+        "specimen": "Serum",
+        "lot": "9285",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.9084"
+      },
+      {
+        "datetime": "06-10-2026 08:51:26",
+        "item": "ALB",
+        "specimen": "Serum",
+        "lot": "9285",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0120"
+      }
+    ]
+  },
+  {
+    "file": "2026-10-05-20d",
+    "kind": "20d",
+    "rows": [
+      {
+        "datetime": "05-10-2026 08:57:38",
+        "item": "SGOT",
+        "specimen": "Serum",
+        "lot": "0140",
+        "tray": "C1",
+        "pos": "2",
+        "result": "-0.0227"
+      },
+      {
+        "datetime": "05-10-2026 08:57:11",
+        "item": "SGOT",
+        "specimen": "Serum",
+        "lot": "0140",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0010"
+      },
+      {
+        "datetime": "05-10-2026 08:56:43",
+        "item": "SGPT",
+        "specimen": "Serum",
+        "lot": "0273",
+        "tray": "C1",
+        "pos": "2",
+        "result": "-0.0208"
+      },
+      {
+        "datetime": "05-10-2026 08:56:16",
+        "item": "SGPT",
+        "specimen": "Serum",
+        "lot": "0273",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0012"
+      },
+      {
+        "datetime": "05-10-2026 08:55:48",
+        "item": "GGT",
+        "specimen": "Serum",
+        "lot": "0027",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0632"
+      },
+      {
+        "datetime": "05-10-2026 08:55:20",
+        "item": "GGT",
+        "specimen": "Serum",
+        "lot": "0027",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0016"
+      },
+      {
+        "datetime": "05-10-2026 08:54:53",
+        "item": "CHOL",
+        "specimen": "Serum",
+        "lot": "8012",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.2229"
+      },
+      {
+        "datetime": "05-10-2026 08:54:26",
+        "item": "CHOL",
+        "specimen": "Serum",
+        "lot": "8012",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0011"
+      },
+      {
+        "datetime": "05-10-2026 08:53:59",
+        "item": "TGL",
+        "specimen": "Serum",
+        "lot": "9317",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.2092"
+      },
+      {
+        "datetime": "05-10-2026 08:53:32",
+        "item": "TGL",
+        "specimen": "Serum",
+        "lot": "9317",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0007"
+      },
+      {
+        "datetime": "05-10-2026 08:53:05",
+        "item": "UREA UV",
+        "specimen": "Serum",
+        "lot": "9159",
+        "tray": "C1",
+        "pos": "2",
+        "result": "-0.2938"
+      },
+      {
+        "datetime": "05-10-2026 08:52:38",
+        "item": "UREA UV",
+        "specimen": "Serum",
+        "lot": "9159",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0141"
+      },
+      {
+        "datetime": "05-10-2026 08:52:11",
+        "item": "UAC",
+        "specimen": "Serum",
+        "lot": "8455",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0656"
+      },
+      {
+        "datetime": "05-10-2026 08:51:43",
+        "item": "UAC",
+        "specimen": "Serum",
+        "lot": "8455",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0007"
+      },
+      {
+        "datetime": "05-10-2026 08:51:17",
+        "item": "GLU",
+        "specimen": "Serum",
+        "lot": "8527",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.4909"
+      },
+      {
+        "datetime": "05-10-2026 08:50:49",
+        "item": "GLU",
+        "specimen": "Serum",
+        "lot": "8527",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0001"
+      }
+    ]
+  },
+  {
+    "file": "2026-10-03-7d",
+    "kind": "7d",
+    "rows": [
+      {
+        "datetime": "03-10-2026 08:49:53",
+        "item": "TPR",
+        "specimen": "Serum",
+        "lot": "0241",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.3596"
+      },
+      {
+        "datetime": "03-10-2026 08:49:26",
+        "item": "TPR",
+        "specimen": "Serum",
+        "lot": "0241",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0083"
+      },
+      {
+        "datetime": "03-10-2026 08:48:58",
+        "item": "ALP IFCC",
+        "specimen": "Serum",
+        "lot": "0061",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0319"
+      },
+      {
+        "datetime": "03-10-2026 08:48:31",
+        "item": "ALP IFCC",
+        "specimen": "Serum",
+        "lot": "0061",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0019"
+      },
+      {
+        "datetime": "03-10-2026 08:48:05",
+        "item": "CAL A",
+        "specimen": "Serum",
+        "lot": "8267",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.7364"
+      },
+      {
+        "datetime": "03-10-2026 08:47:37",
+        "item": "CAL A",
+        "specimen": "Serum",
+        "lot": "8267",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0011"
+      }
+    ]
+  },
+  {
+    "file": "2026-10-02-15d",
+    "kind": "15d",
+    "rows": [
+      {
+        "datetime": "02-10-2026 08:50:34",
+        "item": "CRT J",
+        "specimen": "Serum",
+        "lot": "6052",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0728"
+      },
+      {
+        "datetime": "02-10-2026 08:50:06",
+        "item": "CRT J",
+        "specimen": "Serum",
+        "lot": "6052",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0006"
+      },
+      {
+        "datetime": "02-10-2026 08:49:40",
+        "item": "BIL T",
+        "specimen": "Serum",
+        "lot": "0165",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.1513"
+      },
+      {
+        "datetime": "02-10-2026 08:49:14",
+        "item": "BIL T",
+        "specimen": "Serum",
+        "lot": "0165",
+        "tray": "C1",
+        "pos": "1",
+        "result": "0.0006"
+      },
+      {
+        "datetime": "02-10-2026 08:48:48",
+        "item": "BIL D",
+        "specimen": "Serum",
+        "lot": "0338",
+        "tray": "C1",
+        "pos": "2",
+        "result": "0.0639"
+      },
+      {
+        "datetime": "02-10-2026 08:48:21",
+        "item": "BIL D",
+        "specimen": "Serum",
+        "lot": "0338",
+        "tray": "C1",
+        "pos": "1",
+        "result": "-0.0006"
+      }
+    ]
+  }
+]

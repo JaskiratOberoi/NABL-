@@ -1,0 +1,56 @@
+[
+  {
+    "date": "09-07-2026",
+    "lid": "L2",
+    "qc_name": "Mindray BC-5D",
+    "new_lot": "BC2607BN",
+    "new_exp": "10/09/26",
+    "old_lot": "BC2605BN",
+    "old_exp": "10/07/26"
+  },
+  {
+    "date": "10-07-2026",
+    "lid": "L1",
+    "qc_name": "Mindray BC-5D",
+    "new_lot": "BC2607BL",
+    "new_exp": "10/09/26",
+    "old_lot": "BC2605BL",
+    "old_exp": "10/07/26"
+  },
+  {
+    "date": "09-09-2026",
+    "lid": "L1",
+    "qc_name": "Mindray BC-5D",
+    "new_lot": "BC2609BL",
+    "new_exp": "10/11/26",
+    "old_lot": "BC2607BL",
+    "old_exp": "10/09/26"
+  },
+  {
+    "date": "10-09-2026",
+    "lid": "L2",
+    "qc_name": "Mindray BC-5D",
+    "new_lot": "BC2609BN",
+    "new_exp": "10/11/26",
+    "old_lot": "BC2607BN",
+    "old_exp": "10/09/26"
+  },
+  {
+    "date": "09-11-2026",
+    "lid": "L1",
+    "qc_name": "Mindray BC-5D",
+    "new_lot": "BC2611BL",
+    "new_exp": "10/01/27",
+    "old_lot": "BC2609BL",
+    "old_exp": "10/11/26"
+  },
+  {
+    "date": "10-11-2026",
+    "lid": "L2",
+    "qc_name": "Mindray BC-5D",
+    "new_lot": "BC2611BN",
+    "new_exp": "10/01/27",
+    "old_lot": "BC2609BN",
+    "old_exp": "10/11/26"
+  }
+]

@@ -47,12 +47,13 @@ def fmt_val(val: float, nd: int) -> str:
 
 
 def pct_var(yest: float, today: float, nd: int) -> float:
-    """% Variation from the Yesterday / Today figures printed on the form."""
+    """Lab form: [(high − low) / high] × 100 from the printed Yesterday/Today figures."""
     a = float(fmt_val(yest, nd))
     b = float(fmt_val(today, nd))
-    if a == 0:
+    high, low = (a, b) if a >= b else (b, a)
+    if high == 0:
         return 0.0
-    return abs(b - a) / abs(a) * 100.0
+    return (high - low) / high * 100.0
 
 
 def prepare(patient: dict) -> dict:

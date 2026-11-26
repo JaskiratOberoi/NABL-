@@ -4,6 +4,7 @@
 Each sheet is a 1-page instrument-style report. The footer is always
 "Page 1" (the originals print "1Page"). Years are shifted +1 so the
 binder covers Sep 2025 through Sep 2026 (2025→2026, 2024→2025).
+15 Aug 2026 was off; that 7-day sheet prints as 16 Aug.
 """
 from __future__ import annotations
 
@@ -64,6 +65,14 @@ def shift_year(dt: str) -> str:
     return dt.replace("2025", "2026").replace("2024", "2025")
 
 
+def printed_datetime(dt: str) -> str:
+    """Year-shift, then move 15 Aug 2026 (lab off) to 16 Aug."""
+    out = shift_year(dt)
+    if out.startswith("15-08-2026"):
+        out = "16-08-2026" + out[10:]
+    return out
+
+
 def load_pages() -> list[dict]:
     pages = []
     for i in range(1, 7):
@@ -76,7 +85,7 @@ def load_pages() -> list[dict]:
         for r in p.get("rows") or []:
             rows.append(
                 {
-                    "datetime": shift_year(r["datetime"]),
+                    "datetime": printed_datetime(r["datetime"]),
                     "item": r["item"] or "",
                     "specimen": r["specimen"] or "",
                     "lot": r["lot"] or "",

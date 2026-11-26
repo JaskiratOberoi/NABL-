@@ -30,7 +30,10 @@ INSTRUMENT = "Snibe | Maglumi X3 | 0101010034012401360"
 LOT_LINE = "Bio-Rad | Lyphochek Immunoassay Plus Control | 40471 | 31/01/2028 | 40472 | 31/01/2028"
 METHOD = "CLIA - Chemiluminescence immunoassay"
 COPYRIGHT = "© Copyright 2025 Steller Infomatica. All rights reserved."
-HOLIDAYS = {date(2025, 10, 2), date(2025, 10, 20), date(2026, 1, 26), date(2026, 3, 4), date(2026, 8, 15)}
+HOLIDAYS = {
+    date(2025, 10, 2), date(2025, 10, 20),
+    date(2026, 1, 26), date(2026, 3, 4), date(2026, 8, 15), date(2026, 11, 8),
+}
 
 TESTS = [
     ("HCG/B-HCG", "B-hCG", "mIU/mL", 2, 2),

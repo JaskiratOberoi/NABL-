@@ -1,10 +1,40 @@
 [
-  {"date": "28-07-2025", "lid": "L1", "pid": "QC L", "kit": ""},
-  {"date": "12-04-2025", "lid": "L3", "pid": "QC H", "kit": ""},
-  {"date": "12-04-2025", "lid": "L2", "pid": "QC N", "kit": ""},
-  {"date": "25-07-2025", "lid": "L3", "pid": "QC H", "kit": ""},
-  {"date": "25-07-2025", "lid": "L2", "pid": "QC N", "kit": ""},
-  {"date": "26-02-2025", "lid": "L2", "pid": "QC N", "kit": ""},
+  {
+    "date": "28-07-2025",
+    "lid": "L1",
+    "pid": "QC L",
+    "kit": ""
+  },
+  {
+    "date": "12-04-2025",
+    "lid": "L3",
+    "pid": "QC H",
+    "kit": ""
+  },
+  {
+    "date": "12-04-2025",
+    "lid": "L2",
+    "pid": "QC N",
+    "kit": ""
+  },
+  {
+    "date": "25-07-2025",
+    "lid": "L3",
+    "pid": "QC H",
+    "kit": ""
+  },
+  {
+    "date": "25-07-2025",
+    "lid": "L2",
+    "pid": "QC N",
+    "kit": ""
+  },
+  {
+    "date": "26-02-2025",
+    "lid": "L2",
+    "pid": "QC N",
+    "kit": ""
+  },
   {
     "date": "25-07-2024",
     "lid": "L3",
@@ -49,7 +79,7 @@
     "date": "12-04-2024",
     "lid": "L3",
     "pid": "",
-    "kit": "Lyse I",
+    "kit": "Leo I",
     "new_lot": "20231019511",
     "new_exp": "Oct-25",
     "old_lot": "202310730",
@@ -59,7 +89,7 @@
     "date": "12-04-2024",
     "lid": "L2",
     "pid": "",
-    "kit": "Lyse I",
+    "kit": "Leo I",
     "new_lot": "20231019511",
     "new_exp": "Oct-25",
     "old_lot": "202310730",
@@ -69,7 +99,7 @@
     "date": "09-03-2024",
     "lid": "L3",
     "pid": "",
-    "kit": "Lyse II",
+    "kit": "Leo II",
     "new_lot": "20240415001",
     "new_exp": "Apr 24",
     "old_lot": "2023021507",
@@ -79,7 +109,7 @@
     "date": "09-03-2024",
     "lid": "L2",
     "pid": "",
-    "kit": "Lyse II",
+    "kit": "Leo II",
     "new_lot": "20240415001",
     "new_exp": "Apr 24",
     "old_lot": "2023021507",
@@ -144,5 +174,93 @@
     "new_exp": "29/5/25",
     "old_lot": "2023032402",
     "old_exp": "25/4/25"
+  },
+  {
+    "date": "13-10-2026",
+    "lid": "L2",
+    "pid": "",
+    "kit": "Leo II",
+    "new_lot": "2025040751",
+    "new_exp": "06-04-27",
+    "old_lot": "20260415001",
+    "old_exp": "Apr 26",
+    "shift_years": 0
+  },
+  {
+    "date": "13-10-2026",
+    "lid": "L3",
+    "pid": "",
+    "kit": "Leo II",
+    "new_lot": "2025040751",
+    "new_exp": "06-04-27",
+    "old_lot": "20260415001",
+    "old_exp": "Apr 26",
+    "shift_years": 0
+  },
+  {
+    "date": "15-10-2026",
+    "lid": "L2",
+    "pid": "",
+    "kit": "Leo I",
+    "new_lot": "2025082551",
+    "new_exp": "24-08-27",
+    "old_lot": "20251019511",
+    "old_exp": "Oct 27",
+    "shift_years": 0
+  },
+  {
+    "date": "15-10-2026",
+    "lid": "L3",
+    "pid": "",
+    "kit": "Leo I",
+    "new_lot": "2025082551",
+    "new_exp": "24-08-27",
+    "old_lot": "20251019511",
+    "old_exp": "Oct 27",
+    "shift_years": 0
+  },
+  {
+    "date": "04-11-2026",
+    "lid": "L1",
+    "pid": "",
+    "kit": "Diluent",
+    "new_lot": "2026031154",
+    "new_exp": "10-03-28",
+    "old_lot": "20270521752",
+    "old_exp": "May 28",
+    "shift_years": 0
+  },
+  {
+    "date": "04-11-2026",
+    "lid": "L2",
+    "pid": "",
+    "kit": "Diluent",
+    "new_lot": "2026031154",
+    "new_exp": "10-03-28",
+    "old_lot": "20270521752",
+    "old_exp": "May 28",
+    "shift_years": 0
+  },
+  {
+    "date": "18-11-2026",
+    "lid": "L1",
+    "pid": "",
+    "kit": "LH Lyse",
+    "new_lot": "2025093051",
+    "new_exp": "29-09-27",
+    "old_lot": "2025061901",
+    "old_exp": "June 27",
+    "shift_years": 0
+  },
+  {
+    "date": "18-11-2026",
+    "lid": "L2",
+    "pid": "",
+    "kit": "LH Lyse",
+    "new_lot": "2025093051",
+    "new_exp": "29-09-27",
+    "old_lot": "2025061901",
+    "old_exp": "June 27",
+    "shift_years": 0
   }
 ]

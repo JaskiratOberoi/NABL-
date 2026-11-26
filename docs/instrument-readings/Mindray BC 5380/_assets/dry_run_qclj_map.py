@@ -163,49 +163,24 @@ def working_days():
 
 
 def build_universe():
-    days = working_days()
     jobs = []
-    for d in days:
-        lids = qc.levels_for_day(d)
-        rng_t = __import__("random").Random(d.toordinal() * 10007 + 5380)
-        rh1, rm1 = qc.random_time(rng_t, 8, 30, 8, 44)
-        rh2, rm2 = qc.random_time(rng_t, 8, 45, 8, 59)
-        for i, lid in enumerate(lids):
-            base, exp = qc.lot_for(d)
-            jobs.append(
-                {
-                    "d": d,
-                    "lid": lid,
-                    "lot": base,
-                    "level": qc.LEVELS[lid]["key"],
-                    "suffix": qc.LEVELS[lid]["suffix"],
-                    "exp": exp,
-                    "run": (rh1, rm1) if i == 0 else (rh2, rm2),
-                    "file_no": qc.file_no_for(base, lid),
-                }
-            )
-
-    groups = defaultdict(list)
-    for idx, job in enumerate(jobs):
-        groups[(job["d"].year, job["d"].month, job["lot"], job["level"])].append(idx)
-
     results_by_idx = {}
     specs_by_key = {}
-    import hashlib
-    import random
-
-    for (year, month, lot, level), idxs in groups.items():
-        seed = int(
-            hashlib.md5(f"{year}|{month}|{lot}|{level}|5380".encode()).hexdigest()[:8],
-            16,
-        )
-        day_keys = [f"{jobs[idx]['d'].isoformat()}|{level}" for idx in idxs]
-        rows, specs = qc.build_results_for_group(
-            lot, level, len(idxs), random.Random(seed), day_keys=day_keys
-        )
-        specs_by_key[(lot, level)] = specs
-        for j, idx in enumerate(idxs):
-            results_by_idx[idx] = rows[j]
+    y, m = qc.START.year, qc.START.month
+    offset = 0
+    while date(y, m, 1) <= qc.END:
+        month_jobs, month_results, month_specs = qc.build_month_jobs(y, m)
+        for idx, job in enumerate(month_jobs):
+            job = dict(job)
+            job["file_no"] = qc.file_no_for(job["lot"], job["lid"])
+            jobs.append(job)
+            results_by_idx[offset + idx] = month_results[idx]
+        specs_by_key.update(month_specs)
+        offset += len(month_jobs)
+        m += 1
+        if m > 12:
+            m = 1
+            y += 1
     return jobs, results_by_idx, specs_by_key
 
 
@@ -249,7 +224,7 @@ def main():
             "QcTime": None,
             "LoseCtrlCode": 1,
             "LoseCtrlReason": None,
-            "NewBottle": 1 if job["d"].day in (1, 16) else None,
+            "NewBottle": 1 if qc.level_opened_on(job["d"], job["lid"], job["lot"]) else None,
             "lot": job["lot"] + job["suffix"],
             "level": job["level"],
             "QcLevel": LEVEL_QC[job["level"]],
@@ -339,7 +314,7 @@ def main():
 
     payload = {
         "instrument": "Mindray BC-5380 / analyser DB BC5300DataBase",
-        "file_no_policy": "Keep printed QCLJ File Nos 43–63. Backup then replace live rows on 43–60.",
+        "file_no_policy": "Keep printed QCLJ File Nos 43–69. Backup then replace live rows on 43–60.",
         "analyser_graph": ANALYSER_GRAPH_CONTRACT,
         "analyser_preview_file_43": analyser_preview,
         "window": {"start": str(qc.START), "end": str(qc.END)},

@@ -1,0 +1,18 @@
+---
+description: Biochemistry new-lot kit chain (old of next = new of previous)
+alwaysApply: true
+---
+
+# Biochemistry new-lot kit chain
+
+When filling or checking Verification Form – New Lot Kit (BIO/MOL/SER):
+
+1. **Keep every lot number and expiry already written on the form.** Do not overwrite handwritten cells.
+2. **Chain by assay in calendar order.** If dates are A, then B, then C:
+   - old lot of B = new lot of A
+   - new lot of B = old lot of C
+   - new lot of C = old lot of D
+3. **Generate only blanks.** First occurrence of an assay: invent a previous-series Agappe lot (`3250xxxx`) whose expiry is still in date on that form day. Blank new-kit cells: invent `3260xxxx`; that value becomes the next date’s old lot.
+4. Pack dates are **2026** (2025 photo years on 07-07, 18-08, 20-09 shift +1). An invented old kit must not expire before the form date.
+
+Same assay on two rows of the same day (e.g. Ca on both 7/7 pages) shares one lot pair.

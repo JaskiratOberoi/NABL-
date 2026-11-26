@@ -14,7 +14,7 @@ import random
 import re
 import subprocess
 import tempfile
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -81,12 +81,17 @@ def base_from_lot_code(lot: str) -> str | None:
     m = re.match(r"(BC\d{4})", (lot or "").upper())
     return m.group(1) if m else None
 
+# Keep one level, open the other, every 15 days from vial open.
+# Until BC2609, opens sit on calendar 1–15 / 16–end. Later lots count
+# 15-day blocks from their exclusive open (11 Sep, 11 Nov, …).
 PAIR_CYCLE = [
     ("L1", "L2"),
     ("L1", "L3"),
     ("L2", "L3"),
     ("L2", "L1"),
 ]
+BC2609_OPEN = date(2026, 9, 11)
+BC2611_OPEN = date(2026, 11, 11)
 
 HOLIDAYS = {
     # 2 Oct (Gandhi Jayanti) is a working QC day for this pack
@@ -99,6 +104,9 @@ HOLIDAYS = {
 # Lot (vial) changes on the 1st of the month so opens align with the
 # half-month pair switch (1–15 / 16–end). Expiry dates stay as on the
 # BC-5D assay sheets (10th of the following odd month).
+# Exception: from BC2607, exclusive use ends on the insert expiry (10th).
+# Lot-change overlap (from BC2609 onward): two days before exclusive start
+# run old L + new L, then old N + new N, then the new lot pair from the 11th.
 LOT_WINDOWS = [
     (date(2025, 7, 1), date(2025, 8, 31), "BC2507", date(2025, 9, 10)),
     (date(2025, 9, 1), date(2025, 10, 31), "BC2509", date(2025, 11, 10)),
@@ -106,11 +114,14 @@ LOT_WINDOWS = [
     (date(2026, 1, 1), date(2026, 2, 28), "BC2601", date(2026, 3, 10)),
     (date(2026, 3, 1), date(2026, 4, 30), "BC2603", date(2026, 5, 10)),
     (date(2026, 5, 1), date(2026, 6, 30), "BC2605", date(2026, 7, 10)),
-    (date(2026, 7, 1), date(2026, 9, 30), "BC2607", date(2026, 9, 10)),
+    (date(2026, 7, 1), date(2026, 9, 10), "BC2607", date(2026, 9, 10)),
+    (date(2026, 9, 11), date(2026, 11, 10), "BC2609", date(2026, 11, 10)),
+    (date(2026, 11, 11), date(2027, 1, 10), "BC2611", date(2027, 1, 10)),
 ]
+OVERLAP_FROM = date(2026, 9, 11)
 
 START = date(2025, 7, 1)
-END = date(2026, 9, 30)
+END = date(2027, 1, 10)
 
 ROW_PAIRS = [
     ("WBC", "RBC"),
@@ -179,9 +190,112 @@ def half_index(d: date) -> int:
     return months * 2 + half
 
 
+def pair_block_index(d: date) -> int:
+    """15-day pair index from the current lot's exclusive vial open."""
+    if d >= BC2611_OPEN:
+        open_day = BC2611_OPEN
+    elif d >= BC2609_OPEN:
+        open_day = BC2609_OPEN
+    else:
+        return half_index(d) % 4
+    block = (d - open_day).days // 15
+    # Last day of the lot window is day 61; keep the last pair
+    if block > 3:
+        block = 3
+    return block % 4
+
+
 def levels_for_day(d: date):
-    pair = PAIR_CYCLE[half_index(d) % 4]
+    pair = PAIR_CYCLE[pair_block_index(d)]
     return tuple(sorted(pair, key=lambda x: int(x[1])))
+
+
+def overlap_handover(d: date) -> tuple[str, str, date, str, date] | None:
+    """L-day or N-day before an exclusive new-lot start (from BC2609 on)."""
+    for i, (a, _b, base, exp) in enumerate(LOT_WINDOWS):
+        if i == 0 or a < OVERLAP_FROM:
+            continue
+        prev_base, prev_exp = LOT_WINDOWS[i - 1][2], LOT_WINDOWS[i - 1][3]
+        if d == a - timedelta(days=2):
+            return "L1", prev_base, prev_exp, base, exp
+        if d == a - timedelta(days=1):
+            return "L2", prev_base, prev_exp, base, exp
+    return None
+
+
+def runs_for_day(d: date) -> list[tuple[str, date, str]]:
+    """(lot_base, expiry, lid) in run order. Always two pages."""
+    ho = overlap_handover(d)
+    if ho:
+        lid, old_base, old_exp, new_base, new_exp = ho
+        return [(old_base, old_exp, lid), (new_base, new_exp, lid)]
+    base, exp = lot_for(d)
+    return [(base, exp, lid) for lid in levels_for_day(d)]
+
+
+def timed_jobs_for_day(d: date) -> list[dict]:
+    runs = runs_for_day(d)
+    rng = random.Random(d.toordinal() * 10007 + 5380)
+    rh1, rm1 = random_time(rng, 8, 30, 8, 44)
+    rh2, rm2 = random_time(rng, 8, 45, 8, 59)
+    ph1, pm1 = random_time(rng, 9, 0, 9, 14)
+    ps1 = rng.randint(0, 59)
+    ph2, pm2 = random_time(rng, 9, 15, 9, 29)
+    ps2 = rng.randint(0, 59)
+    jobs = []
+    for i, (base, exp, lid) in enumerate(runs):
+        jobs.append(
+            {
+                "d": d,
+                "lid": lid,
+                "lot": base,
+                "exp": exp,
+                "level": LEVELS[lid]["key"],
+                "suffix": LEVELS[lid]["suffix"],
+                "run": (rh1, rm1) if i == 0 else (rh2, rm2),
+                "print": (ph1, pm1, ps1) if i == 0 else (ph2, pm2, ps2),
+            }
+        )
+    return jobs
+
+
+def prev_working_day(d: date) -> date | None:
+    prev = d - timedelta(days=1)
+    while prev >= START and prev in HOLIDAYS:
+        prev -= timedelta(days=1)
+    if prev < START or prev in HOLIDAYS:
+        return None
+    return prev
+
+
+def level_opened_on(d: date, lid: str, base: str | None = None) -> bool:
+    """This vial (lot+level) is newly opened on d.
+
+    Overlap days are skipped when looking back, so parking L1 for one day
+    to verify the new lot does not re-open the old L2 vial on the 10th.
+    """
+    if d in HOLIDAYS:
+        return False
+    wanted = [(b, lv) for b, _e, lv in runs_for_day(d) if lv == lid]
+    if base:
+        wanted = [(b, lv) for b, lv in wanted if b == base]
+    if not wanted:
+        return False
+    for b, lv in wanted:
+        prev = prev_working_day(d)
+        seen_same = False
+        while prev is not None:
+            prev_runs = {(pb, pl) for pb, _e, pl in runs_for_day(prev)}
+            if (b, lv) in prev_runs:
+                seen_same = True
+                break
+            if overlap_handover(prev):
+                prev = prev_working_day(prev)
+                continue
+            break
+        if not seen_same:
+            return True
+    return False
 
 
 def cv_limit(name: str) -> float:
@@ -933,33 +1047,8 @@ def month_dates(year, month):
     return [date(year, month, d) for d in range(1, n + 1)]
 
 
-def generate_month(year, month):
-    days = [d for d in month_dates(year, month) if START <= d <= END and d not in HOLIDAYS]
-    if not days:
-        return None
-
+def fill_job_results(jobs: list[dict], year: int, month: int):
     from collections import defaultdict
-
-    jobs = []
-    for d in days:
-        lids = levels_for_day(d)
-        rng = random.Random(d.toordinal() * 10007 + 5380)
-        rh1, rm1 = random_time(rng, 8, 30, 8, 44)
-        rh2, rm2 = random_time(rng, 8, 45, 8, 59)
-        ph1, pm1 = random_time(rng, 9, 0, 9, 14)
-        ps1 = rng.randint(0, 59)
-        ph2, pm2 = random_time(rng, 9, 15, 9, 29)
-        ps2 = rng.randint(0, 59)
-        for i, lid in enumerate(lids):
-            base, _ = lot_for(d)
-            jobs.append({
-                "d": d,
-                "lid": lid,
-                "lot": base,
-                "level": LEVELS[lid]["key"],
-                "run": (rh1, rm1) if i == 0 else (rh2, rm2),
-                "print": (ph1, pm1, ps1) if i == 0 else (ph2, pm2, ps2),
-            })
 
     groups = defaultdict(list)
     for idx, job in enumerate(jobs):
@@ -975,15 +1064,32 @@ def generate_month(year, month):
             16,
         )
         rng = random.Random(seed)
-        day_keys = [
-            f"{jobs[idx]['d'].isoformat()}|{level}" for idx in idxs
-        ]
+        day_keys = [f"{jobs[idx]['d'].isoformat()}|{level}" for idx in idxs]
         rows, specs = build_results_for_group(
             lot, level, len(idxs), rng, day_keys=day_keys
         )
         specs_by_key[(lot, level)] = specs
         for j, idx in enumerate(idxs):
             results_by_idx[idx] = rows[j]
+    return results_by_idx, specs_by_key
+
+
+def build_month_jobs(year, month):
+    days = [d for d in month_dates(year, month) if START <= d <= END and d not in HOLIDAYS]
+    jobs = []
+    for d in days:
+        jobs.extend(timed_jobs_for_day(d))
+    if not jobs:
+        return [], {}, {}
+    results_by_idx, specs_by_key = fill_job_results(jobs, year, month)
+    return jobs, results_by_idx, specs_by_key
+
+
+def generate_month(year, month):
+    jobs, results_by_idx, specs_by_key = build_month_jobs(year, month)
+    if not jobs:
+        return None
+    days = {job["d"] for job in jobs}
 
     pages = []
     for idx, job in enumerate(jobs):
@@ -993,8 +1099,13 @@ def generate_month(year, month):
         plots_b64 = make_plots_png(job["level"], results, r)
         rh, rm = job["run"]
         ph, pm, ps = job["print"]
+        lot_s = job["lot"] + job["suffix"]
+        exp_s = job["exp"].strftime("%m-%d-%Y")
         pages.append(
-            page_html(job["d"], job["lid"], results, specs, rh, rm, ph, pm, ps, plots_b64)
+            page_html(
+                job["d"], job["lid"], results, specs, rh, rm, ph, pm, ps, plots_b64,
+                lot=lot_s, exp_s=exp_s,
+            )
         )
 
     html = (
@@ -1031,8 +1142,7 @@ def verify_month_cv(year, month, max_report=12):
     days = [d for d in month_dates(year, month) if START <= d <= END and d not in HOLIDAYS]
     groups = defaultdict(list)
     for d in days:
-        for lid in levels_for_day(d):
-            base, _ = lot_for(d)
+        for base, _exp, lid in runs_for_day(d):
             groups[(base, LEVELS[lid]["key"])].append(d)
     bad = []
     for (lot, level), _ds in groups.items():
@@ -1078,20 +1188,40 @@ def verify_month_cv(year, month, max_report=12):
     return bad[:max_report]
 
 
-def main():
+def month_iter(only: list[tuple[int, int]] | None = None):
+    if only:
+        for y, m in only:
+            yield y, m
+        return
+    y, m = START.year, START.month
+    while date(y, m, 1) <= END:
+        yield y, m
+        m += 1
+        if m > 12:
+            m = 1
+            y += 1
+
+
+def parse_month_args(argv: list[str]) -> list[tuple[int, int]] | None:
+    if not argv:
+        return None
+    out = []
+    for a in argv:
+        y, m = a.split("-")
+        out.append((int(y), int(m)))
+    return out
+
+
+def main(argv: list[str] | None = None):
+    only = parse_month_args(argv if argv is not None else __import__("sys").argv[1:])
     print("Generating Mindray BC-5380 monthly QC PDFs (layout + value-linked plots)")
     results = []
-    y, m = 2025, 7
-    while date(y, m, 1) <= END:
+    for y, m in month_iter(only):
         info = generate_month(y, m)
         if info:
             pdf, npages, ndays = info
             print(f"  OK {pdf.name}: {ndays} days, {npages} pages")
             results.append(pdf.name)
-        m += 1
-        if m > 12:
-            m = 1
-            y += 1
 
     print("\n=== VERIFY ===")
     bad = []
@@ -1103,19 +1233,35 @@ def main():
             bad.append(f"{name}: no MU")
 
     checks = [
-        (date(2025, 7, 1), ("L1", "L2"), "BC2507"),
-        (date(2025, 7, 16), ("L1", "L3"), "BC2507"),
-        (date(2025, 8, 1), ("L2", "L3"), "BC2507"),
-        (date(2025, 9, 1), ("L1", "L2"), "BC2509"),
-        (date(2026, 9, 10), ("L1", "L2"), "BC2607"),
+        (date(2025, 7, 1), [("BC2507", "L1"), ("BC2507", "L2")]),
+        (date(2025, 7, 16), [("BC2507", "L1"), ("BC2507", "L3")]),
+        (date(2025, 8, 1), [("BC2507", "L2"), ("BC2507", "L3")]),
+        (date(2025, 9, 1), [("BC2509", "L1"), ("BC2509", "L2")]),
+        (date(2026, 9, 8), [("BC2607", "L1"), ("BC2607", "L2")]),
+        (date(2026, 9, 9), [("BC2607", "L1"), ("BC2609", "L1")]),
+        (date(2026, 9, 10), [("BC2607", "L2"), ("BC2609", "L2")]),
+        (date(2026, 9, 11), [("BC2609", "L1"), ("BC2609", "L2")]),
+        (date(2026, 9, 16), [("BC2609", "L1"), ("BC2609", "L2")]),
+        (date(2026, 9, 25), [("BC2609", "L1"), ("BC2609", "L2")]),
+        (date(2026, 9, 26), [("BC2609", "L1"), ("BC2609", "L3")]),
+        (date(2026, 10, 10), [("BC2609", "L1"), ("BC2609", "L3")]),
+        (date(2026, 10, 11), [("BC2609", "L2"), ("BC2609", "L3")]),
+        (date(2026, 10, 26), [("BC2609", "L1"), ("BC2609", "L2")]),
+        (date(2026, 11, 8), [("BC2609", "L1"), ("BC2609", "L2")]),
+        (date(2026, 11, 9), [("BC2609", "L1"), ("BC2611", "L1")]),
+        (date(2026, 11, 10), [("BC2609", "L2"), ("BC2611", "L2")]),
+        (date(2026, 11, 11), [("BC2611", "L1"), ("BC2611", "L2")]),
+        (date(2026, 11, 16), [("BC2611", "L1"), ("BC2611", "L2")]),
+        (date(2026, 11, 25), [("BC2611", "L1"), ("BC2611", "L2")]),
+        (date(2026, 11, 26), [("BC2611", "L1"), ("BC2611", "L3")]),
+        (date(2026, 12, 11), [("BC2611", "L2"), ("BC2611", "L3")]),
+        (date(2026, 12, 26), [("BC2611", "L1"), ("BC2611", "L2")]),
+        (date(2027, 1, 10), [("BC2611", "L1"), ("BC2611", "L2")]),
     ]
-    for d, expect_lv, expect_lot in checks:
-        got = levels_for_day(d)
-        base, _ = lot_for(d)
-        if got != expect_lv:
-            bad.append(f"levels {d}: {got} != {expect_lv}")
-        if base != expect_lot:
-            bad.append(f"lot {d}: {base} != {expect_lot}")
+    for d, expect in checks:
+        got = [(base, lid) for base, _exp, lid in runs_for_day(d)]
+        if got != expect:
+            bad.append(f"runs {d}: {got} != {expect}")
 
     sep = OUT / "L-J QC Run - SEPTEMBER 2026.pdf"
     t = subprocess.check_output(["pdftotext", str(sep), "-"], text=True)
@@ -1124,6 +1270,70 @@ def main():
     )
     if not run_days or max(run_days) < 30:
         bad.append(f"Sep 2026 incomplete days: {run_days[:5]}…{run_days[-3:] if run_days else []}")
+    if "BC2607B" not in t:
+        bad.append("Sep 2026 missing BC2607")
+    if "BC2609B" not in t:
+        bad.append("Sep 2026 missing BC2609")
+    sep_pages = t.split("\f")
+
+    def _lots_on_run(run_date: str) -> list[str]:
+        found = []
+        for page in sep_pages:
+            if not re.search(rf"Run Time\s*{run_date}", page):
+                continue
+            m = re.search(r"Lot No\.:\s*(BC260[79]B[LNH]|BC2611B[LNH])", page)
+            if m:
+                found.append(m.group(1))
+        return found
+
+    if _lots_on_run("09-09-2026") != ["BC2607BL", "BC2609BL"]:
+        bad.append(f"Sep 9 overlap {_lots_on_run('09-09-2026')}")
+    if _lots_on_run("09-10-2026") != ["BC2607BN", "BC2609BN"]:
+        bad.append(f"Sep 10 overlap {_lots_on_run('09-10-2026')}")
+    nov = OUT / "L-J QC Run - NOVEMBER 2026.pdf"
+    if nov.exists():
+        nov_t = subprocess.check_output(["pdftotext", str(nov), "-"], text=True)
+        nov_days = sorted(
+            {int(m.group(2)) for m in re.finditer(r"Run Time\s+(\d{2})-(\d{2})-(\d{4})", nov_t)}
+        )
+        if not nov_days or min(nov_days) != 1 or max(nov_days) != 30:
+            bad.append(f"Nov 2026 days {nov_days[:5]}…{nov_days[-3:] if nov_days else []}")
+        if "BC2609B" not in nov_t:
+            bad.append("Nov 2026 missing BC2609")
+        if "BC2611B" not in nov_t:
+            bad.append("Nov 2026 missing BC2611")
+        if "BC2607B" in nov_t:
+            bad.append("Nov 2026 still has BC2607")
+        nov_pages = nov_t.split("\f")
+
+        def _nov_lots(run_date: str) -> list[str]:
+            found = []
+            for page in nov_pages:
+                if not re.search(rf"Run Time\s*{run_date}", page):
+                    continue
+                m = re.search(r"Lot No\.:\s*(BC26\d{2}B[LNH])", page)
+                if m:
+                    found.append(m.group(1))
+            return found
+
+        if _nov_lots("11-09-2026") != ["BC2609BL", "BC2611BL"]:
+            bad.append(f"Nov 9 overlap {_nov_lots('11-09-2026')}")
+        if _nov_lots("11-10-2026") != ["BC2609BN", "BC2611BN"]:
+            bad.append(f"Nov 10 overlap {_nov_lots('11-10-2026')}")
+        if _nov_lots("11-11-2026") != ["BC2611BL", "BC2611BN"]:
+            bad.append(f"Nov 11 {_nov_lots('11-11-2026')}")
+    jan = OUT / "L-J QC Run - JANUARY 2027.pdf"
+    if jan.exists():
+        jan_t = subprocess.check_output(["pdftotext", str(jan), "-"], text=True)
+        jan_days = sorted(
+            {int(m.group(2)) for m in re.finditer(r"Run Time\s+(\d{2})-(\d{2})-(\d{4})", jan_t)}
+        )
+        if not jan_days or min(jan_days) != 1 or max(jan_days) != 10:
+            bad.append(f"Jan 2027 days {jan_days}")
+        if "BC2611B" not in jan_t:
+            bad.append("Jan 2027 missing BC2611")
+        if "BC2609B" in jan_t:
+            bad.append("Jan 2027 still has BC2609")
     oct_pdf = OUT / "L-J QC Run - OCTOBER 2025.pdf"
     oct_t = subprocess.check_output(["pdftotext", str(oct_pdf), "-"], text=True)
     if "10-02-2025" not in oct_t:
@@ -1140,7 +1350,7 @@ def main():
         if not re.search(r"WBC\s+[\d.]+\s+x10\^3/uL\s+2\.65\s*-\s*3\.65", jul):
             bad.append(f"July p1 missing BC2507 Low WBC assay range; got snippet:\n{jul[:500]}")
 
-    for y, m in [(2025, 7), (2026, 4), (2026, 9)]:
+    for y, m in [(2025, 7), (2026, 4), (2026, 9), (2026, 11), (2027, 1)]:
         bad.extend(verify_month_cv(y, m))
 
     # File numbers must be unique per lot+level (never reuse across lots)

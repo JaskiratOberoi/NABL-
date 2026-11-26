@@ -175,56 +175,27 @@ def lj_exp_for(lot: str, form_exp: str) -> str:
 
 
 def month_jobs(year: int, month: int) -> tuple[list[dict], dict, dict]:
-    days = [x for x in lj.month_dates(year, month) if lj.START <= x <= lj.END and x not in lj.HOLIDAYS]
-    jobs = []
-    for d in days:
-        rng = random.Random(d.toordinal() * 10007 + 5380)
-        rh1, rm1 = lj.random_time(rng, 8, 30, 8, 44)
-        rh2, rm2 = lj.random_time(rng, 8, 45, 8, 59)
-        ph1, pm1 = lj.random_time(rng, 9, 0, 9, 14)
-        ps1 = rng.randint(0, 59)
-        ph2, pm2 = lj.random_time(rng, 9, 15, 9, 29)
-        ps2 = rng.randint(0, 59)
-        for i, lid in enumerate(lj.levels_for_day(d)):
-            base, exp = lj.lot_for(d)
-            jobs.append(
-                {
-                    "d": d,
-                    "lid": lid,
-                    "lot": base,
-                    "exp": exp,
-                    "level": lj.LEVELS[lid]["key"],
-                    "run": (rh1, rm1) if i == 0 else (rh2, rm2),
-                    "print": (ph1, pm1, ps1) if i == 0 else (ph2, pm2, ps2),
-                }
-            )
-    groups: dict[tuple[str, str], list[int]] = defaultdict(list)
-    for idx, job in enumerate(jobs):
-        groups[(job["lot"], job["level"])].append(idx)
-    results_by_idx = {}
-    specs_by_key = {}
-    for (lot, level), idxs in groups.items():
-        seed = int(hashlib.md5(f"{year}|{month}|{lot}|{level}|5380".encode()).hexdigest()[:8], 16)
-        rng = random.Random(seed)
-        day_keys = [f"{jobs[idx]['d'].isoformat()}|{level}" for idx in idxs]
-        rows, specs = lj.build_results_for_group(
-            lot, level, len(idxs), rng, day_keys=day_keys
-        )
-        specs_by_key[(lot, level)] = specs
-        for j, idx in enumerate(idxs):
-            results_by_idx[idx] = rows[j]
-    return jobs, results_by_idx, specs_by_key
+    return lj.build_month_jobs(year, month)
 
 
-def lookup_qc(d: date, lid: str) -> dict:
+def lookup_qc(d: date, lid: str, lot_base: str | None = None) -> dict:
     jobs, results_by_idx, specs_by_key = month_jobs(d.year, d.month)
+    want = (lot_base or "")[:6] or None
+
+    def _hit(idx: int) -> dict:
+        job = jobs[idx]
+        return {
+            "job": job,
+            "results": results_by_idx[idx],
+            "specs": specs_by_key[(job["lot"], job["level"])],
+        }
+
+    for idx, job in enumerate(jobs):
+        if job["d"] == d and job["lid"] == lid and (want is None or job["lot"] == want):
+            return _hit(idx)
     for idx, job in enumerate(jobs):
         if job["d"] == d and job["lid"] == lid:
-            return {
-                "job": job,
-                "results": results_by_idx[idx],
-                "specs": specs_by_key[(job["lot"], job["level"])],
-            }
+            return _hit(idx)
     base, exp = lj.lot_for(d)
     level = lj.LEVELS[lid]["key"]
     rng = random.Random(d.toordinal() * 5380 + int(lid[1]))
@@ -283,12 +254,13 @@ def jitter_results(old: dict, seed: str, specs: dict | None = None) -> dict:
 
 
 def pct_var(old: float, new: float, name: str) -> float:
-    """% Variation from the Old Kit / New Kit figures printed on the form."""
+    """Lab form: [(high − low) / high] × 100 from the printed Old/New figures."""
     a = float(form_num(name, old))
     b = float(form_num(name, new))
-    if a == 0:
-        return 0.0 if b == 0 else 100.0
-    return abs(b - a) / abs(a) * 100.0
+    high, low = (a, b) if a >= b else (b, a)
+    if high == 0:
+        return 0.0
+    return (high - low) / high * 100.0
 
 
 def _step(name: str) -> float:
@@ -602,23 +574,41 @@ def draw_form(c: canvas.Canvas, event: dict) -> None:
     c.rect(left, fy, table_w, outer_top - fy, stroke=1, fill=0)
 
 
-def prepare(raw: dict) -> dict:
+def prepare(raw: dict, shift: bool = True) -> dict:
     src = parse_form_date(raw["date"])
-    qc_day = shift_date(src)
-    years = qc_day.year - src.year
-    rec = lookup_qc(qc_day, raw["lid"])
-    new_res = jitter_results(
-        rec["results"],
-        f"{qc_day.isoformat()}|{raw['lid']}|qc-lot|new",
-        rec["specs"],
-    )
-    new_res = fit_printed_var(rec["results"], new_res, [k for _, k in CBC + DIFF], rec["specs"])
-    run2 = later_clock(rec["job"]["run"])
-    print2 = later_clock(rec["job"]["print"][:2], hours=2, mins=36) + (rec["job"]["print"][2],)
+    if not shift or src.year >= 2026:
+        qc_day = src
+        years = 0
+    else:
+        qc_day = shift_date(src)
+        years = qc_day.year - src.year
     new_lot = shift_lot(raw["new_lot"], years)
     old_lot = shift_lot(raw["old_lot"], years)
+    rec = lookup_qc(qc_day, raw["lid"], old_lot)
+    new_on_day = lookup_qc(qc_day, raw["lid"], new_lot)
     new_exp = shift_exp(raw["new_exp"], years)
     old_exp = shift_exp(raw["old_exp"], years)
+    level_key = lj.LEVELS[raw["lid"]]["key"]
+    new_specs = {
+        name: lj.param_spec(new_lot[:6], level_key, name) for name in lj.ALL_PARAMS
+    }
+    if new_on_day:
+        new_res = new_on_day["results"]
+        run2 = new_on_day["job"]["run"]
+        print2 = new_on_day["job"]["print"]
+        lj_new_job = new_on_day["job"]
+    else:
+        new_res = jitter_results(
+            rec["results"],
+            f"{qc_day.isoformat()}|{raw['lid']}|qc-lot|new",
+            new_specs,
+        )
+        run2 = later_clock(rec["job"]["run"])
+        print2 = later_clock(rec["job"]["print"][:2], hours=2, mins=36) + (rec["job"]["print"][2],)
+        lj_new_job = rec["job"]
+    new_res = fit_printed_var(
+        rec["results"], new_res, [k for _, k in CBC + DIFF], new_specs
+    )
     return {
         "form_date": qc_day.strftime("%d-%m-%Y"),
         "sort": qc_day,
@@ -636,21 +626,24 @@ def prepare(raw: dict) -> dict:
         "new": new_res,
         "lj_old": rec,
         "lj_new": {
-            "job": rec["job"],
+            "job": lj_new_job,
             "results": new_res,
-            "specs": rec["specs"],
+            "specs": new_specs,
             "run": run2,
             "print": print2,
         },
     }
 
 
-def main() -> None:
-    raw_events = json.loads((PARSED / "events.json").read_text())
-    events = sorted(
-        (prepare(e) for e in raw_events),
-        key=lambda e: (-e["sort"].toordinal(), -int(e["lid"][1])),
-    )
+def build_events(raw_events: list[dict], shift: bool = True, newest_first: bool = True) -> list[dict]:
+    events = [prepare(e, shift=shift) for e in raw_events]
+    events.sort(key=lambda e: (e["sort"].toordinal(), int(e["lid"][1])))
+    if newest_first:
+        events.sort(key=lambda e: (-e["sort"].toordinal(), -int(e["lid"][1])))
+    return events
+
+
+def write_lot_qc_pdf(events: list[dict], dest: Path) -> float:
     out = fitz.open()
     max_var = 0.0
     with tempfile.TemporaryDirectory() as td:
@@ -676,7 +669,7 @@ def main() -> None:
                 if shown >= 10:
                     raise RuntimeError(f"{event['form_date']} {key} variation {shown:.2f}%")
                 max_var = max(max_var, shown)
-            specs = event["lj_old"]["specs"]
+            specs = event["lj_new"]["specs"]
             for name, val in event["new"].items():
                 spec = specs.get(name) or {}
                 lo, hi = spec.get("lo"), spec.get("hi")
@@ -684,9 +677,19 @@ def main() -> None:
                     continue
                 if val < lo or val > hi:
                     print(f"  OUT {event['form_date']} {event['level']} {name} {val} [{lo}, {hi}]")
-    out.save(str(OUT_PDF))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    out.save(str(dest))
     out.close()
-    print(f"wrote {OUT_PDF}")
+    return max_var
+
+
+def main(events_path: Path | None = None, out_pdf: Path | None = None, shift: bool = True, newest_first: bool = True) -> None:
+    events_path = events_path or (PARSED / "events.json")
+    out_pdf = out_pdf or OUT_PDF
+    raw_events = json.loads(events_path.read_text())
+    events = build_events(raw_events, shift=shift, newest_first=newest_first)
+    max_var = write_lot_qc_pdf(events, out_pdf)
+    print(f"wrote {out_pdf}")
     print(f"events={len(events)} pages={len(events) * 3} max_var={max_var:.2f}%")
     for e in events:
         print(f"  {e['form_date']}  {e['level']:6}  {e['old_lot']} → {e['new_lot']}")

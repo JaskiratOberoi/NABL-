@@ -2,8 +2,9 @@
 """
 Generate Mindray BC-5380 QCDart LJ Chart Report monthly PDFs.
 
-Mean, SD, CV and N are all from that month's points only (dominant lot per
-level). Same value engine as the L-J QC Run pack.
+Mean, SD, CV and N are that month's points for the dominant lot per level.
+When two lots share a month, only that lot is plotted so old-lot values
+are not judged against the new lot's ±3SD rails.
 """
 from __future__ import annotations
 
@@ -111,66 +112,31 @@ def lot_line_for_days(days):
     """Build QC lot information string for lots used in this month."""
     seen = []
     for d in days:
-        base, exp = qc.lot_for(d)
-        key = (base, exp)
-        if key not in seen:
-            seen.append(key)
+        for base, exp, _lid in qc.runs_for_day(d):
+            key = (base, exp)
+            if key not in seen:
+                seen.append(key)
     parts = [f"{base}B | {exp.strftime('%d/%m/%Y')}" for base, exp in seen]
     return "Mindray | BC-5D Hematology Control | " + " | ".join(parts)
 
 
 def vial_open_dates_for_level(level_key: str) -> list[tuple[date, str]]:
-    """Vial-change markers: first working day of each half-month (1–15 / 16–end)
-    when this level is in the active pair, labelled with the lot in use.
-    """
+    """Mark days this level's vial is newly opened (lot change or pair join)."""
     opens: list[tuple[date, str]] = []
-    seen: set[tuple[int, int, int]] = set()  # year, month, half
     d = qc.START
     while d <= qc.END:
-        if d not in qc.HOLIDAYS:
-            lids = qc.levels_for_day(d)
-            if any(qc.LEVELS[lid]["key"] == level_key for lid in lids):
-                half = 0 if d.day <= 15 else 1
-                key = (d.year, d.month, half)
-                if key not in seen:
-                    seen.add(key)
-                    base, _ = qc.lot_for(d)
-                    opens.append((d, base))
+        for base, _exp, lid in qc.runs_for_day(d):
+            if qc.LEVELS[lid]["key"] != level_key:
+                continue
+            if qc.level_opened_on(d, lid, base):
+                opens.append((d, base))
         d += timedelta(days=1)
     return opens
 
 
 def _month_jobs_and_results(year, month, days):
     """Same value engine as L-J QC Run (including Baso-only preservation)."""
-    jobs = []
-    for d in days:
-        for lid in qc.levels_for_day(d):
-            base, _ = qc.lot_for(d)
-            jobs.append(
-                {
-                    "d": d,
-                    "lid": lid,
-                    "lot": base,
-                    "level": qc.LEVELS[lid]["key"],
-                }
-            )
-
-    groups = defaultdict(list)
-    for idx, job in enumerate(jobs):
-        groups[(job["lot"], job["level"])].append(idx)
-
-    results_by_idx = {}
-    for (lot, level), idxs in groups.items():
-        seed = int(
-            hashlib.md5(f"{year}|{month}|{lot}|{level}|5380".encode()).hexdigest()[:8],
-            16,
-        )
-        day_keys = [f"{jobs[idx]['d'].isoformat()}|{level}" for idx in idxs]
-        rows, _specs = qc.build_results_for_group(
-            lot, level, len(idxs), random.Random(seed), day_keys=day_keys
-        )
-        for j, idx in enumerate(idxs):
-            results_by_idx[idx] = rows[j]
+    jobs, results_by_idx, _specs = qc.build_month_jobs(year, month)
     return jobs, results_by_idx
 
 
@@ -184,7 +150,7 @@ def build_universe():
             days, _a0, _a1 = win
             jobs, results_by_idx = _month_jobs_and_results(y, m, days)
             for idx, job in enumerate(jobs):
-                universe[(job["d"], job["level"])] = {
+                universe[(job["d"], job["lot"], job["level"])] = {
                     "lot": job["lot"],
                     "row": results_by_idx[idx],
                 }
@@ -201,7 +167,7 @@ def compute_lot_fixed(universe):
     Held constant on every monthly LJ chart for that lot.
     """
     buckets = defaultdict(list)  # (lot, level, param) -> [values]
-    for (d, level), rec in universe.items():
+    for (_d, _lot, level), rec in universe.items():
         lot = rec["lot"]
         row = rec["row"]
         for name, _t, _u in TESTS:
@@ -230,16 +196,16 @@ def collect_month_series(days, universe):
     dominant lot per level (most run days) for Mean/SD/CV.
 
     Always two levels per day (PAIR_CYCLE). When a lot changes mid-month,
-    both lots' points are plotted so two controls remain visible daily;
-    Mean/SD/CV use the dominant lot only so bands are not inflated.
+    Mean/SD/CV are the dominant lot. Plot that lot only — mixing old-lot
+    values onto the new lot's rails throws points outside ±3SD.
     """
     lot_counts = defaultdict(lambda: defaultdict(int))
     series = {lv: defaultdict(list) for lv in ("Low", "Normal", "High")}
     lots_by_point = {lv: defaultdict(list) for lv in ("Low", "Normal", "High")}
     for d in days:
-        for lid in qc.levels_for_day(d):
+        for base, _exp, lid in qc.runs_for_day(d):
             level = qc.LEVELS[lid]["key"]
-            rec = universe.get((d, level))
+            rec = universe.get((d, base, level))
             if not rec:
                 continue
             lot_counts[level][rec["lot"]] += 1
@@ -495,18 +461,30 @@ def generate_month(year, month, universe, fixed=None):
                 continue
             dom = dominant.get(lv)
             point_lots = lots_by_point[lv].get(param, [])
-            # Stats from dominant lot only; N = all plotted points that month
-            stat_vals = [
-                v
+            # One lot per rail: plot the lot that owns Mean/SD/CV.
+            pts = [
+                (d, v)
                 for (d, v), lot in zip(pts, point_lots)
-                if lot == dom
+                if not dom or lot == dom
             ]
-            if not stat_vals:
-                stat_vals = [v for _, v in pts]
+            if not pts:
+                continue
+            stat_vals = [v for _, v in pts]
             mean = sum(stat_vals) / len(stat_vals)
             sd = sample_sd(stat_vals, mean)
             month_cv = cv_pct(stat_vals)
             max_month_cv = max(max_month_cv, month_cv)
+            if sd > 1e-12:
+                zmax = max(abs(v - mean) / sd for v in stat_vals)
+                if zmax > 3.01:
+                    raise RuntimeError(
+                        f"{year}-{month:02d} {lv} {param} plotted z={zmax:.2f} > 3SD"
+                    )
+            opens = [
+                (d, lot)
+                for d, lot in opens_by_level[lv]
+                if not dom or lot == dom
+            ]
             blocks.append(
                 svg_chart(
                     pts,
@@ -517,7 +495,7 @@ def generate_month(year, month, universe, fixed=None):
                     month_cv,
                     a0,
                     a1,
-                    vial_opens=opens_by_level[lv],
+                    vial_opens=opens,
                     height=116,
                 )
             )
@@ -562,21 +540,33 @@ def main():
     fixed = compute_lot_fixed(universe)
     print(f"  lot stats (reference only) → {FIXED_JSON.name} ({len(fixed)} series)")
 
-    for p in OUT.glob("QCDart LJ Chart Report*.pdf"):
-        p.unlink()
+    only = None
+    argv = sys.argv[1:]
+    if argv:
+        only = []
+        for a in argv:
+            y, m = a.split("-")
+            only.append((int(y), int(m)))
+    else:
+        for p in OUT.glob("QCDart LJ Chart Report*.pdf"):
+            p.unlink()
 
     results = []
-    y, m = 2025, 7
-    while date(y, m, 1) <= qc.END:
+    months = only or []
+    if not months:
+        y, m = 2025, 7
+        while date(y, m, 1) <= qc.END:
+            months.append((y, m))
+            m += 1
+            if m > 12:
+                m = 1
+                y += 1
+    for y, m in months:
         info = generate_month(y, m, universe)
         if info:
             pdf, npages, max_cv = info
             print(f"  OK {pdf.name}: {npages} pages, maxMonthCV={max_cv:.2f}")
             results.append(pdf.name)
-        m += 1
-        if m > 12:
-            m = 1
-            y += 1
 
     print("\n=== VERIFY ===")
     bad = []

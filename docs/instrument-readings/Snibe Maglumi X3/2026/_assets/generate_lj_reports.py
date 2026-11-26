@@ -3,7 +3,11 @@
 Mean and SD are held for every month (first 20 calendar days of Oct 2025).
 Only the plotted points, monthly CV, N and cumulative CV change.
 
+Holidays are omitted: no point, and no label on the chart.
+26 Jan, 4 Mar, 15 Aug and 8 Nov 2026 are holidays, as are 2 Oct and 20 Oct 2025.
+
     python3 "docs/instrument-readings/Snibe Maglumi X3/2026/_assets/generate_lj_reports.py"
+    python3 "docs/instrument-readings/Snibe Maglumi X3/2026/_assets/generate_lj_reports.py" --span
 """
 from __future__ import annotations
 
@@ -42,6 +46,12 @@ HOLIDAYS = {
     date(2026, 1, 26),
     date(2026, 3, 4),
     date(2026, 8, 15),
+    date(2026, 11, 8),
+}
+MONTH_NUM = {
+    "JANUARY": 1, "FEBRUARY": 2, "MARCH": 3, "APRIL": 4,
+    "MAY": 5, "JUNE": 6, "JULY": 7, "AUGUST": 8, "AUG": 8,
+    "SEPTEMBER": 9, "SEP": 9, "OCTOBER": 10, "NOVEMBER": 11, "DECEMBER": 12,
 }
 
 # assay key, report name, unit, mean/sd display decimals
@@ -69,11 +79,26 @@ LJ_MONTHS = [
     ("JULY 2026", "JULY 2026", "JULY 2026", "Jul 26"),
     ("AUGUST 2026", "AUG 2026", "AUG 2026", "Aug 26"),
     ("SEPTEMBER 2026", "SEPTEMBER 2026", "SEPTEMBER 2026", "Sep 26"),
+    ("OCTOBER 2026", "OCT-NOV 2026", "OCTOBER 2026", "Oct 26"),
+    ("NOVEMBER 2026", "OCT-NOV 2026", "NOVEMBER 2026", "Nov 26"),
 ]
+RENDER_LJ = {"OCTOBER 2026", "NOVEMBER 2026"}
 C_RED, C_YEL, C_GRN, C_MEAN = "#E53935", "#FBC02D", "#66BB6A", "#212121"
 C_LINE, C_PT, C_PT_EDGE = "#1E88E5", "#81C784", "#43A047"
 QCDART_B64 = base64.b64encode(QCDART.read_bytes()).decode()
 ASSAYS = [t[0] for t in TESTS]
+
+
+def label_year_month(label: str) -> tuple[int, int]:
+    name, year = label.rsplit(" ", 1)
+    return int(year), MONTH_NUM[name]
+
+
+def source_pdf(stem: str, suffix: str) -> Path:
+    p = OUT / f"{stem} BIO RAD {suffix}.pdf"
+    if p.exists():
+        return p
+    raise FileNotFoundError(p)
 
 
 def parse_level(pdf: Path) -> dict[date, dict[str, float]]:
@@ -89,6 +114,10 @@ def parse_level(pdf: Path) -> dict[date, dict[str, float]]:
             if mm:
                 data[day][a] = float(mm.group(1))
     return data
+
+
+def filter_month(parsed: dict[date, dict[str, float]], year: int, month: int):
+    return {d: v for d, v in parsed.items() if d.year == year and d.month == month}
 
 
 def x_tick_dates(start, end):
@@ -251,7 +280,8 @@ table.cv tr.l2 td { border-bottom-color:#757575; }
 """
 
 
-def page_html(page_idx, test_name, unit, rf, rt, svg1, svg2):
+def page_html(page_idx, test_name, unit, rf, rt, svg1, svg2, lot_line=None):
+    lot_line = LOT_LINE if lot_line is None else lot_line
     return f"""
 <section class="page">
   <div class="topbar">
@@ -265,7 +295,7 @@ def page_html(page_idx, test_name, unit, rf, rt, svg1, svg2):
       <tr><td class="lab">Oragnization/Lab name</td><td class="val">{ORG}</td></tr>
       <tr><td class="lab">Lab Address</td><td class="val">{ADDR}</td></tr>
       <tr><td class="lab">Contact</td><td class="val">{CONTACT}</td></tr>
-      <tr><td class="lab">QC Lot Information</td><td class="val">{LOT_LINE}</td></tr>
+      <tr><td class="lab">QC Lot Information</td><td class="val">{lot_line}</td></tr>
       <tr><td class="lab">Instrument Information</td><td class="val">{INSTRUMENT}</td></tr>
       <tr><td class="lab">Test Information</td><td class="val">{test_name} | {unit} | {METHOD}</td></tr>
     </table>
@@ -341,16 +371,18 @@ def main() -> None:
     rt = None
 
     for label, stem, out_stem, short in LJ_MONTHS:
+        year, month = label_year_month(label)
         merged = {"L1": {}, "L2": {}}
         for lv, suf in (("L1", "L1"), ("L2", "L2")):
-            parsed = parse_level(OUT / f"{stem} BIO RAD {suf}.pdf")
+            parsed = filter_month(parse_level(source_pdf(stem, suf)), year, month)
             for d, items in parsed.items():
                 merged[lv].setdefault(d, {}).update(items)
         days = sorted(set(merged["L1"]) | set(merged["L2"]))
         x0, x1 = min(days), max(days)
         cal0 = date(x0.year, x0.month, 1)
         cal1 = date(x0.year, x0.month, calendar.monthrange(x0.year, x0.month)[1])
-        a0, a1 = cal0, cal1
+        a0 = cal0
+        a1 = x1 if x1 < cal1 else cal1
         lot_start = lot_start or a0
         rf, rt = a0.strftime("%d/%m/%Y"), a1.strftime("%d/%m/%Y")
         labels.append(label)
@@ -384,11 +416,12 @@ def main() -> None:
         if len(ns) != 1:
             raise RuntimeError(f"{label} N mismatch {ns}")
         month_n[label] = next(iter(ns))
-        html = (
-            f"<!DOCTYPE html><html><head><meta charset='utf-8'/><style>{CSS}</style></head>"
-            f"<body>{''.join(pages)}</body></html>"
-        )
-        render_pdf(html, OUT / f"QCDart LJ Chart Report - {out_stem}.pdf")
+        if RENDER_LJ is None or out_stem in RENDER_LJ:
+            html = (
+                f"<!DOCTYPE html><html><head><meta charset='utf-8'/><style>{CSS}</style></head>"
+                f"<body>{''.join(pages)}</body></html>"
+            )
+            render_pdf(html, OUT / f"QCDart LJ Chart Report - {out_stem}.pdf")
 
     rf0, rt0 = lot_start.strftime("%d/%m/%Y"), rt
     render_pdf(
@@ -404,5 +437,115 @@ def main() -> None:
     print("N by month", month_n)
 
 
+LOT_LINE_NEW = (
+    "Bio-Rad | Lyphochek Immunoassay Plus Control | 40481 | 31/08/2028 | "
+    "40482 | 31/08/2028"
+)
+NEW_L1 = OUT / "Lot 40481-40482" / "NOV 10-27 2026 BIO RAD L1.pdf"
+NEW_L2 = OUT / "Lot 40481-40482" / "NOV 10-27 2026 BIO RAD L2.pdf"
+SPAN_PDF = OUT / "QCDart LJ Chart Report - OCT 2025 to NOV 2026.pdf"
+
+
+def new_lot_fixed() -> dict:
+    import importlib.util
+
+    path = OUT / "Lot 40481-40482" / "_assets" / "generate_nov_10_27.py"
+    spec = importlib.util.spec_from_file_location("maglumi_new_lot", path)
+    mod = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(mod)
+    fixed = {}
+    for lv, assays in mod.TARGETS.items():
+        fixed[lv] = {}
+        for assay, (mean, lo, hi) in assays.items():
+            fixed[lv][assay] = (mean, (hi - lo) / 6.0)
+    return fixed
+
+
+def block_pages(merged, fixed, lot_line, a0, a1):
+    rf, rt = a0.strftime("%d/%m/%Y"), a1.strftime("%d/%m/%Y")
+    pages = []
+    ns = set()
+    for i, (assay, tname, unit, nd_m, nd_s) in enumerate(TESTS, 1):
+        svgs = []
+        for lv, lname in (("L1", "Level 1"), ("L2", "Level 2")):
+            mean = float(fixed[lv][assay][0])
+            sd = float(fixed[lv][assay][1])
+            pts = [
+                (d, merged[lv][d][assay])
+                for d in sorted(merged[lv])
+                if d not in HOLIDAYS and assay in merged[lv][d]
+            ]
+            if any(d in HOLIDAYS for d, _ in pts):
+                raise RuntimeError("holiday plotted")
+            month_vals = [v for _, v in pts]
+            ns.add(len(pts))
+            svgs.append(
+                svg_chart(
+                    pts, mean, sd, lname, len(pts), sd / mean * 100,
+                    a0, a1, disp(mean, nd_m), disp(sd, nd_s),
+                    cv_pct(month_vals), cv_pct(month_vals), len(pts),
+                )
+            )
+        pages.append(page_html(i, tname, unit, rf, rt, svgs[0], svgs[1], lot_line))
+    if len(ns) != 1:
+        raise RuntimeError(f"N mismatch {ns} {rf}–{rt}")
+    return pages, next(iter(ns)), rf, rt
+
+
+def merged_from(l1: Path, l2: Path, year: int | None = None, month: int | None = None):
+    merged = {"L1": {}, "L2": {}}
+    for lv, pdf in (("L1", l1), ("L2", l2)):
+        parsed = parse_level(pdf)
+        if year is not None:
+            parsed = filter_month(parsed, year, month)
+        for d, items in parsed.items():
+            merged[lv].setdefault(d, {}).update(items)
+    return merged
+
+
+def write_span() -> None:
+    pages = []
+    for label, stem, _out_stem, _short in LJ_MONTHS:
+        year, month = label_year_month(label)
+        merged = merged_from(source_pdf(stem, "L1"), source_pdf(stem, "L2"), year, month)
+        days = sorted(set(merged["L1"]) | set(merged["L2"]))
+        work = [d for d in days if d not in HOLIDAYS]
+        if not work:
+            raise RuntimeError(label)
+        named = {date(2026, 1, 26), date(2026, 3, 4), date(2026, 8, 15), date(2026, 11, 8)}
+        if set(days) & named:
+            raise RuntimeError(f"{label} still has holiday QC {sorted(set(days) & named)}")
+        x1 = max(work)
+        cal0 = date(work[0].year, work[0].month, 1)
+        cal1 = date(cal0.year, cal0.month, calendar.monthrange(cal0.year, cal0.month)[1])
+        a0 = cal0
+        a1 = x1 if x1 < cal1 else cal1
+        block, n, rf, rt = block_pages(merged, FIXED, LOT_LINE, a0, a1)
+        pages.extend(block)
+        print(f"{label}  N={n}  {rf}–{rt}")
+
+    merged = merged_from(NEW_L1, NEW_L2)
+    days = sorted(set(merged["L1"]) | set(merged["L2"]))
+    if days[0] != date(2026, 11, 10) or days[-1] != date(2026, 11, 27) or len(days) != 18:
+        raise RuntimeError(f"new lot days {days[0]}..{days[-1]} n={len(days)}")
+    block, n, rf, rt = block_pages(
+        merged, new_lot_fixed(), LOT_LINE_NEW, date(2026, 11, 10), date(2026, 11, 27)
+    )
+    pages.extend(block)
+    print(f"NOVEMBER 2026 new lot  N={n}  {rf}–{rt}")
+    html = (
+        f"<!DOCTYPE html><html><head><meta charset='utf-8'/><style>{CSS}</style></head>"
+        f"<body>{''.join(pages)}</body></html>"
+    )
+    render_pdf(html, SPAN_PDF)
+    print("pages", len(pages))
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+
+    if "--span" in sys.argv:
+        write_span()
+    else:
+        main()
